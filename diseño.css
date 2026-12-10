@@ -115,3 +115,32 @@ footer a {
 footer a:hover {
     text-decoration: underline;
 }
+
+/* Práctica 1: modo oscuro (tal cual la PPT) */
+.modo-oscuro {
+    background-color: #1a1a2e;
+    color: #eaeaea;
+}
+
+.modo-oscuro section {
+    background-color: #16213e;
+}
+
+.modo-oscuro header {
+    background: linear-gradient(135deg, #0f3460, #533483);
+}
+
+/* Ajuste extra: que se lea Habilidades y los títulos en modo oscuro */
+.modo-oscuro .habilidades-tecnicas,
+.modo-oscuro .habilidades-blandas {
+    background-color: #0f3460;
+}
+
+.modo-oscuro section h2,
+.modo-oscuro section h3 {
+    color: #93c5fd;
+}
+
+/* Práctica 3: colores de los mensajes */
+#mensaje-error { color: #dc2626; }
+#mensaje-exito { color: #16a34a; }

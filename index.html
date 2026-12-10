@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -13,6 +12,8 @@
         <h1>Jhosef Viveros Anzoátegui</h1>
         <p class="titulo-profesional">Estudiante de Ingeniería de Sistemas</p>
         <p class="contacto">jhosef.viveros.a@gmail.com| +591 69143114 | Santa Cruz, Bolivia</p>
+        <!-- Práctica 1: botón de tema -->
+        <button id="btn-tema">🌙 Cambiar Tema</button>
     </header>
 
     <main>
@@ -69,6 +70,29 @@
                 
             </ul>
         </section>
+
+        <!-- Práctica 2: calculadora de promedio -->
+        <section id="calculadora">
+            <h2>Calculadora de Promedio</h2>
+            <input type="number" id="nota1" placeholder="Nota 1" min="0" max="100">
+            <input type="number" id="nota2" placeholder="Nota 2" min="0" max="100">
+            <input type="number" id="nota3" placeholder="Nota 3" min="0" max="100">
+            <button id="btn-calcular">Calcular Promedio</button>
+            <p id="resultado-promedio"></p>
+        </section>
+
+        <!-- Práctica 3: formulario de contacto -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <form id="form-contacto" novalidate>
+                <input type="text" id="nombre" placeholder="Tu nombre" required>
+                <input type="email" id="email" placeholder="Tu correo" required>
+                <textarea id="mensaje" placeholder="Tu mensaje" required></textarea>
+                <button type="submit">Enviar</button>
+                <p id="mensaje-error"></p>
+                <p id="mensaje-exito"></p>
+            </form>
+        </section>
     </main>
 
     <footer>
@@ -79,5 +103,7 @@
             <a href="https://linkedin.com/in/tu-perfil" target="_blank">LinkedIn</a>
         </p>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
