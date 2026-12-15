@@ -3,107 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoja de Vida - Jhosef Viveros</title>
-    <link rel="stylesheet" href="diseño.css">
+    <title>Menu Principal</title>
+    <link rel="stylesheet" href="src/estilos.css">
 </head>
 <body>
-    <header>
-        <img src="foto/foto_perfil_cv.jpeg" alt="Foto de perfil de Jhosef Viveros Anzoátegui" class="foto-perfil">
-        <h1>Jhosef Viveros Anzoátegui</h1>
-        <p class="titulo-profesional">Estudiante de Ingeniería de Sistemas</p>
-        <p class="contacto">jhosef.viveros.a@gmail.com| +591 69143114 | Santa Cruz, Bolivia</p>
-        <!-- Práctica 1: botón de tema -->
-        <button id="btn-tema">🌙 Cambiar Tema</button>
-    </header>
 
-    <main>
-        <section id="perfil">
-            <h2>Perfil Profesional</h2>
-            <p>
-                Estudiante de Ingeniería de Sistemas en la Universidad Privada Domingo Savio (UPDS), 
-                con interés en el desarrollo web, programación de aplicaciones de escritorio y gestión de 
-                bases de datos. Enfocado en aplicar buenas prácticas de desarrollo y soluciones tecnológicas 
-                eficientes.
-            </p>
-        </section>
+    <div class="contenedor">
+        <h1>Mis Proyectos Web</h1>
+        <p>Selecciona un sitio para ingresar:</p>
 
-        <section id="formacion">
-            <h2>Formación Académica</h2>
-            <ul>
-                <li><strong>Actualidad:</strong> Ingeniería de Sistemas – Universidad Privada Domingo Savio (UPDS), Santa Cruz</li>
-                <li><strong>Educación Secundaria:</strong> Bachiller en Humanidades</li>
-            </ul>
-        </section>
+        <div class="menu">
+            <a href="Empresa_Nexora/index.html" class="boton">Empresa Nexora</a>
+            
+            <a href="deportivo/index.html" class="boton">Proyecto Educativo</a>
 
-        <section id="habilidades">
-            <h2>Habilidades</h2>
-            <div class="habilidades-tecnicas">
-                <h3>Técnicas</h3>
-                <ul>
-                    <li>HTML5 y CSS3</li>
-                    <li>C# y .NET (Windows Forms)</li>
-                    
-                </ul>
-            </div>
-            <div class="habilidades-blandas">
-                <h3>Blandas</h3>
-                <ul>
-                    <li>Trabajo en equipo</li>
-                    <li>Comunicación efectiva</li>
-                    <li>Resolución de problemas</li>
-                    <li>Organización y planificación</li>
-                </ul>
-            </div>
-        </section>
+            <a href="hojadevida/index.html" class="boton">Hoja de vida</a>
+        </div>
+    </div>
 
-        <section id="proyectos">
-            <h2>Proyectos / Experiencia</h2>
-            <ul>
-                <li>
-                    <strong>Hoja de Vida Web:</strong> Página personal responsiva desarrollada con HTML5 semántico 
-                    y CSS3 aplicando Flexbox y modelo de caja.
-                </li>
-                <li>
-                    <strong>Aplicaciones de Escritorio en C#:</strong> Desarrollo de interfaces gráficas y gestión de 
-                    datos locales con Windows Forms y SQLite.
-                </li>
-                
-            </ul>
-        </section>
-
-        <!-- Práctica 2: calculadora de promedio -->
-        <section id="calculadora">
-            <h2>Calculadora de Promedio</h2>
-            <input type="number" id="nota1" placeholder="Nota 1" min="0" max="100">
-            <input type="number" id="nota2" placeholder="Nota 2" min="0" max="100">
-            <input type="number" id="nota3" placeholder="Nota 3" min="0" max="100">
-            <button id="btn-calcular">Calcular Promedio</button>
-            <p id="resultado-promedio"></p>
-        </section>
-
-        <!-- Práctica 3: formulario de contacto -->
-        <section id="contacto">
-            <h2>Contacto</h2>
-            <form id="form-contacto" novalidate>
-                <input type="text" id="nombre" placeholder="Tu nombre" required>
-                <input type="email" id="email" placeholder="Tu correo" required>
-                <textarea id="mensaje" placeholder="Tu mensaje" required></textarea>
-                <button type="submit">Enviar</button>
-                <p id="mensaje-error"></p>
-                <p id="mensaje-exito"></p>
-            </form>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Jhosef Viveros Anzoátegui. Todos los derechos reservados.</p>
-        <p>
-            <a href="mailto:jhosef.viveros@ejemplo.com">Enviar correo</a> |
-            <a href="https://github.com/JhosefJva20" target="_blank">GitHub</a> |
-            <a href="https://linkedin.com/in/tu-perfil" target="_blank">LinkedIn</a>
-        </p>
-    </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
