@@ -1,0 +1,3 @@
+Coloca aquí las imágenes de tus videojuegos.
+Ejemplo de uso en index.html:  <img src="img/nombre-del-juego.jpg" ...>
+Tamaños recomendados: carousel 1200x450 px, tarjetas 400x300 px.

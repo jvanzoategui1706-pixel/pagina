@@ -1,0 +1,239 @@
+/* =========================================================
+   GameStore - estilos propios
+   Paleta: fondo oscuro + acento morado
+   ========================================================= */
+
+:root {
+  --morado: #7c3aed;
+  --morado-claro: #a78bfa;
+  --morado-oscuro: #5b21b6;
+  --fondo: #0f0b1a;
+  --tarjeta: #1a1428;
+}
+
+body {
+  background-color: var(--fondo);
+  color: #e5e7eb;
+}
+
+/* Utilidades de color propias (Bootstrap no trae "morado") */
+.text-morado { color: var(--morado-claro) !important; }
+.bg-morado   { background-color: var(--morado) !important; }
+
+.btn-morado {
+  background-color: var(--morado);
+  border-color: var(--morado);
+  color: #fff;
+}
+.btn-morado:hover,
+.btn-morado:focus {
+  background-color: var(--morado-oscuro);
+  border-color: var(--morado-oscuro);
+  color: #fff;
+}
+
+/* Navbar: línea morada inferior */
+.navbar {
+  border-bottom: 2px solid var(--morado);
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--morado);
+}
+
+/* Carousel: degradado para que el texto se lea sobre cualquier imagen */
+.carousel-item img {
+  height: 500px;
+  object-fit: cover;          /* recorta sin deformar la imagen */
+  object-position: center;
+}
+/* Para imágenes donde el personaje está arriba (evita cortar cabezas) */
+.carousel-item img.pos-arriba {
+  object-position: center 20%;
+}
+@media (max-width: 768px) {
+  .carousel-item img { height: 260px; }
+  .carousel-caption h2 { font-size: 1.2rem; }
+  .carousel-caption p { font-size: 0.85rem; margin-bottom: 0; }
+}
+.carousel-caption {
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+  border-radius: 0.5rem;
+  padding: 1rem 1.5rem;
+  bottom: 2.75rem; /* deja libres los indicadores (puntos) */
+}
+
+/* Tarjetas */
+.tarjeta-juego {
+  background-color: var(--tarjeta);
+  color: #e5e7eb;
+  border: 1px solid #2d2440;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tarjeta-juego:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+}
+.tarjeta-juego .card-img-top {
+  height: 220px;
+  object-fit: cover;
+}
+.tarjeta-juego .card-text.text-secondary {
+  color: #9ca3af !important;
+}
+.precio {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--morado-claro);
+}
+
+/* Títulos de la sección catálogo sobre fondo oscuro */
+#catalogo .text-secondary {
+  color: #9ca3af !important;
+}
+
+/* Footer */
+footer {
+  border-top: 2px solid var(--morado);
+}
+.link-footer {
+  color: #d1d5db;
+  text-decoration: none;
+}
+.link-footer:hover {
+  color: var(--morado-claro);
+}
+
+/* =========================================================
+   Tarjetas: imagen clicable para abrir el modal
+   ========================================================= */
+.contenedor-img {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
+}
+.contenedor-img img {
+  transition: transform 0.3s ease;
+}
+.contenedor-img:hover img {
+  transform: scale(1.05);
+}
+.ver-detalles {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.5rem;
+  text-align: center;
+  background: rgba(124, 58, 237, 0.85);
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(100%);
+  transition: transform 0.25s ease;
+}
+.contenedor-img:hover .ver-detalles,
+.contenedor-img:focus .ver-detalles {
+  transform: translateY(0);
+}
+.badge-en-carrito {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  font-size: 0.8rem;
+}
+.tarjeta-juego.en-carrito {
+  border-color: #198754;
+}
+
+/* =========================================================
+   Modal de detalles (estilo tienda de consola)
+   ========================================================= */
+.modal-gamestore {
+  background-color: var(--tarjeta);
+  border: 1px solid #2d2440;
+  overflow: hidden;
+}
+.modal-banner {
+  /* la imagen ocupa todo el ancho del modal y se desplaza junto con el contenido */
+  width: calc(100% + 2 * var(--bs-modal-padding));
+  margin: calc(-1 * var(--bs-modal-padding)) calc(-1 * var(--bs-modal-padding)) 1rem;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+.btn-cerrar-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  padding: 0.6rem;
+  opacity: 1;
+  z-index: 2;
+}
+@media (max-width: 576px) {
+  .modal-banner { height: 180px; }
+}
+.ficha-tecnica li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #2d2440;
+}
+.ficha-tecnica i {
+  color: var(--morado-claro);
+  margin-right: 0.25rem;
+}
+
+/* Opciones de edición: Estándar / Premium */
+.opcion-edicion {
+  position: relative;
+  border: 2px solid #2d2440;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background-color: #120d1e;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.opcion-edicion:hover {
+  border-color: var(--morado-claro);
+}
+.opcion-edicion.seleccionada {
+  border-color: var(--morado);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.3);
+}
+.opcion-edicion .icono-check {
+  color: #3f3656;
+  font-size: 1.3rem;
+}
+.opcion-edicion.seleccionada .icono-check {
+  color: var(--morado-claro);
+}
+.opcion-edicion li {
+  padding: 0.15rem 0;
+}
+.etiqueta-premium {
+  position: absolute;
+  top: -0.7rem;
+  left: 1rem;
+}
+.precio-edicion {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* =========================================================
+   Carrito lateral
+   ========================================================= */
+.offcanvas {
+  background-color: var(--tarjeta);
+}
+.item-carrito {
+  border-bottom: 1px solid #2d2440;
+}
+.miniatura {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}

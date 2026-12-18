@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameStore | Tienda de Videojuegos</title>
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons (íconos del carrito y redes sociales) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Estilos propios -->
+  <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- =========================================================
+       1. NAVBAR: logo + 3 menús desplegables (5 subitems c/u)
+       ========================================================= -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="bi bi-controller text-morado"></i> Game<span class="text-morado">Store</span>
+      </a>
+
+      <!-- Carrito + hamburguesa: siempre visibles (order-lg-last lo manda al final en escritorio) -->
+      <div class="d-flex align-items-center gap-2 ms-auto order-lg-last ms-lg-3">
+        <button class="btn btn-outline-light position-relative" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasCarrito" aria-controls="offcanvasCarrito" aria-label="Ver carrito">
+          <i class="bi bi-cart3"></i>
+          <span id="contadorCarrito" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-morado">0</span>
+        </button>
+
+      <!-- Botón hamburguesa (solo se ve en móvil/tablet) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+              aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+          <!-- Menú 1: Géneros -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Géneros
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="#">Acción</a></li>
+              <li><a class="dropdown-item" href="#">Aventura</a></li>
+              <li><a class="dropdown-item" href="#">RPG</a></li>
+              <li><a class="dropdown-item" href="#">Shooter</a></li>
+              <li><a class="dropdown-item" href="#">Sandbox</a></li>
+            </ul>
+          </li>
+
+          <!-- Menú 2: Plataformas -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Plataformas
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark">
+              <li><a class="dropdown-item" href="#">PlayStation 5</a></li>
+              <li><a class="dropdown-item" href="#">Xbox Series X|S</a></li>
+              <li><a class="dropdown-item" href="#">Nintendo Switch</a></li>
+              <li><a class="dropdown-item" href="#">PC</a></li>
+              <li><a class="dropdown-item" href="#">Móvil</a></li>
+            </ul>
+          </li>
+
+          <!-- Menú 3: Nosotros -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Nosotros
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-lg-end">
+              <li><a class="dropdown-item" href="#">Quiénes somos</a></li>
+              <li><a class="dropdown-item" href="#">Ubicación</a></li>
+              <li><a class="dropdown-item" href="#contacto">Contacto</a></li>
+              <li><a class="dropdown-item" href="#">Preguntas frecuentes</a></li>
+              <li><a class="dropdown-item" href="#">Trabaja con nosotros</a></li>
+            </ul>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       2. CAROUSEL: 5 juegos destacados, autoplay cada 4 segundos
+       data-bs-ride="carousel" -> arranca solo
+       data-bs-interval="4000" -> 4 segundos por slide
+       ========================================================= -->
+  <div id="carouselDestacados" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+    <!-- Indicadores (puntos clicables) -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselDestacados" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselDestacados" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselDestacados" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      <button type="button" data-bs-target="#carouselDestacados" data-bs-slide-to="3" aria-label="Slide 4"></button>
+      <button type="button" data-bs-target="#carouselDestacados" data-bs-slide-to="4" aria-label="Slide 5"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <!-- Slide 1: God of War Ragnarök -->
+      <div class="carousel-item active" data-bs-interval="4000">
+        <img src="img/god-of-war-banner.jpg" class="d-block w-100 pos-arriba" alt="God of War Ragnarök">
+        <div class="carousel-caption">
+          <h2 class="fw-bold">God of War Ragnarök</h2>
+          <p>Kratos y Atreus enfrentan el fin de los nueve reinos.</p>
+        </div>
+      </div>
+      <!-- Slide 2: Marvel's Spider-Man 2 -->
+      <div class="carousel-item" data-bs-interval="4000">
+        <img src="img/spiderman2-banner.jpg" class="d-block w-100" alt="Marvel's Spider-Man 2">
+        <div class="carousel-caption">
+          <h2 class="fw-bold">Marvel's Spider-Man 2</h2>
+          <p>Peter Parker y Miles Morales unen fuerzas contra Venom.</p>
+        </div>
+      </div>
+      <!-- Slide 3: Horizon Forbidden West -->
+      <div class="carousel-item" data-bs-interval="4000">
+        <img src="img/horizon-banner.jpg" class="d-block w-100" alt="Horizon Forbidden West">
+        <div class="carousel-caption">
+          <h2 class="fw-bold">Horizon Forbidden West</h2>
+          <p>Explora un oeste salvaje dominado por máquinas colosales.</p>
+        </div>
+      </div>
+      <!-- Slide 4: Sekiro: Shadows Die Twice -->
+      <div class="carousel-item" data-bs-interval="4000">
+        <img src="img/sekiro-banner.jpg" class="d-block w-100 pos-arriba" alt="Sekiro: Shadows Die Twice">
+        <div class="carousel-caption">
+          <h2 class="fw-bold">Sekiro: Shadows Die Twice</h2>
+          <p>Un shinobi, una katana y combates donde cada error cuesta caro.</p>
+        </div>
+      </div>
+      <!-- Slide 5: Minecraft -->
+      <div class="carousel-item" data-bs-interval="4000">
+        <img src="img/minecraft-banner.jpg" class="d-block w-100" alt="Minecraft">
+        <div class="carousel-caption">
+          <h2 class="fw-bold">Minecraft</h2>
+          <p>Construye, explora y sobrevive en un mundo hecho de bloques.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles anterior / siguiente -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselDestacados" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselDestacados" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Siguiente</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       3. TARJETAS DE VIDEOJUEGOS
+       row-cols-1 (móvil) / row-cols-md-2 (tablet) / row-cols-lg-3 (escritorio)
+       h-100 = misma altura | mt-auto = precio y botón abajo
+       Al hacer clic en la imagen o en "Comprar" se abre el modal de detalles
+       ========================================================= -->
+  <main class="container py-5" id="catalogo">
+    <h2 class="text-center fw-bold mb-2">Catálogo de Videojuegos</h2>
+    <p class="text-center text-secondary mb-5">Los títulos más jugados, al mejor precio.</p>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+      <!-- JUEGO 1: God of War Ragnarök -->
+      <div class="col">
+        <div class="card h-100 tarjeta-juego" data-id="god-of-war">
+          <div class="contenedor-img" data-abrir-detalle="god-of-war" role="button" tabindex="0" aria-label="Ver detalles de God of War Ragnarök">
+            <img src="img/god-of-war-card.jpg" class="card-img-top" alt="God of War Ragnarök" loading="lazy">
+            <span class="badge bg-success badge-en-carrito d-none"><i class="bi bi-cart-check"></i> En carrito</span>
+            <span class="ver-detalles"><i class="bi bi-eye"></i> Ver detalles</span>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <div class="mb-2">
+              <span class="badge bg-primary">PS5</span>
+              <span class="badge bg-morado">Acción</span>
+            </div>
+            <h5 class="card-title">God of War Ragnarök</h5>
+            <p class="card-text text-secondary">La épica nórdica de Kratos y Atreus llega a su conclusión. Combate brutal y una historia que no se olvida.</p>
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <!-- El precio "Desde" lo pone script.js leyendo js/productos.js -->
+              <span class="precio" data-precio-desde="god-of-war">Desde Bs. --</span>
+              <button class="btn btn-morado" data-abrir-detalle="god-of-war">
+                <i class="bi bi-cart-plus"></i> Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUEGO 2: Minecraft -->
+      <div class="col">
+        <div class="card h-100 tarjeta-juego" data-id="minecraft">
+          <div class="contenedor-img" data-abrir-detalle="minecraft" role="button" tabindex="0" aria-label="Ver detalles de Minecraft">
+            <img src="img/minecraft-card.jpg" class="card-img-top" alt="Minecraft" loading="lazy">
+            <span class="badge bg-success badge-en-carrito d-none"><i class="bi bi-cart-check"></i> En carrito</span>
+            <span class="ver-detalles"><i class="bi bi-eye"></i> Ver detalles</span>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <div class="mb-2">
+              <span class="badge bg-info text-dark">Multiplataforma</span>
+              <span class="badge bg-morado">Sandbox</span>
+            </div>
+            <h5 class="card-title">Minecraft</h5>
+            <p class="card-text text-secondary">Mundos infinitos para construir lo que imagines, solo o con amigos.</p>
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <!-- El precio "Desde" lo pone script.js leyendo js/productos.js -->
+              <span class="precio" data-precio-desde="minecraft">Desde Bs. --</span>
+              <button class="btn btn-morado" data-abrir-detalle="minecraft">
+                <i class="bi bi-cart-plus"></i> Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUEGO 3: Marvel's Spider-Man 2 -->
+      <div class="col">
+        <div class="card h-100 tarjeta-juego" data-id="spiderman-2">
+          <div class="contenedor-img" data-abrir-detalle="spiderman-2" role="button" tabindex="0" aria-label="Ver detalles de Marvel's Spider-Man 2">
+            <img src="img/spiderman2-card.jpg" class="card-img-top" alt="Marvel's Spider-Man 2" loading="lazy">
+            <span class="badge bg-success badge-en-carrito d-none"><i class="bi bi-cart-check"></i> En carrito</span>
+            <span class="ver-detalles"><i class="bi bi-eye"></i> Ver detalles</span>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <div class="mb-2">
+              <span class="badge bg-primary">PS5</span>
+              <span class="badge bg-morado">Aventura</span>
+            </div>
+            <h5 class="card-title">Marvel's Spider-Man 2</h5>
+            <p class="card-text text-secondary">Balancéate por Nueva York con dos Spider-Man y enfrenta a Venom.</p>
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <!-- El precio "Desde" lo pone script.js leyendo js/productos.js -->
+              <span class="precio" data-precio-desde="spiderman-2">Desde Bs. --</span>
+              <button class="btn btn-morado" data-abrir-detalle="spiderman-2">
+                <i class="bi bi-cart-plus"></i> Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUEGO 4: Horizon Forbidden West -->
+      <div class="col">
+        <div class="card h-100 tarjeta-juego" data-id="horizon-fw">
+          <div class="contenedor-img" data-abrir-detalle="horizon-fw" role="button" tabindex="0" aria-label="Ver detalles de Horizon Forbidden West">
+            <img src="img/horizon-card.jpg" class="card-img-top" alt="Horizon Forbidden West" loading="lazy">
+            <span class="badge bg-success badge-en-carrito d-none"><i class="bi bi-cart-check"></i> En carrito</span>
+            <span class="ver-detalles"><i class="bi bi-eye"></i> Ver detalles</span>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <div class="mb-2">
+              <span class="badge bg-primary">PS5</span>
+              <span class="badge bg-morado">RPG</span>
+            </div>
+            <h5 class="card-title">Horizon Forbidden West</h5>
+            <p class="card-text text-secondary">Aloy viaja a tierras prohibidas para salvar al mundo de una plaga misteriosa.</p>
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <!-- El precio "Desde" lo pone script.js leyendo js/productos.js -->
+              <span class="precio" data-precio-desde="horizon-fw">Desde Bs. --</span>
+              <button class="btn btn-morado" data-abrir-detalle="horizon-fw">
+                <i class="bi bi-cart-plus"></i> Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUEGO 5: Sekiro: Shadows Die Twice -->
+      <div class="col">
+        <div class="card h-100 tarjeta-juego" data-id="sekiro">
+          <div class="contenedor-img" data-abrir-detalle="sekiro" role="button" tabindex="0" aria-label="Ver detalles de Sekiro: Shadows Die Twice">
+            <img src="img/sekiro-card.jpg" class="card-img-top" alt="Sekiro: Shadows Die Twice" loading="lazy">
+            <span class="badge bg-success badge-en-carrito d-none"><i class="bi bi-cart-check"></i> En carrito</span>
+            <span class="ver-detalles"><i class="bi bi-eye"></i> Ver detalles</span>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <div class="mb-2">
+              <span class="badge bg-secondary">PC</span>
+              <span class="badge bg-morado">Acción</span>
+            </div>
+            <h5 class="card-title">Sekiro: Shadows Die Twice</h5>
+            <p class="card-text text-secondary">Acción exigente en el Japón feudal. Ganador del Juego del Año 2019.</p>
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <!-- El precio "Desde" lo pone script.js leyendo js/productos.js -->
+              <span class="precio" data-precio-desde="sekiro">Desde Bs. --</span>
+              <button class="btn btn-morado" data-abrir-detalle="sekiro">
+                <i class="bi bi-cart-plus"></i> Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUEGO 6: Helldivers 2 -->
+      <div class="col">
+        <div class="card h-100 tarjeta-juego" data-id="helldivers-2">
+          <div class="contenedor-img" data-abrir-detalle="helldivers-2" role="button" tabindex="0" aria-label="Ver detalles de Helldivers 2">
+            <img src="img/helldivers2-card.jpg" class="card-img-top" alt="Helldivers 2" loading="lazy">
+            <span class="badge bg-success badge-en-carrito d-none"><i class="bi bi-cart-check"></i> En carrito</span>
+            <span class="ver-detalles"><i class="bi bi-eye"></i> Ver detalles</span>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <div class="mb-2">
+              <span class="badge bg-secondary">PC</span>
+              <span class="badge bg-morado">Shooter</span>
+            </div>
+            <h5 class="card-title">Helldivers 2</h5>
+            <p class="card-text text-secondary">Shooter cooperativo de hasta 4 jugadores para defender la Súper Tierra.</p>
+            <div class="mt-auto d-flex justify-content-between align-items-center">
+              <!-- El precio "Desde" lo pone script.js leyendo js/productos.js -->
+              <span class="precio" data-precio-desde="helldivers-2">Desde Bs. --</span>
+              <button class="btn btn-morado" data-abrir-detalle="helldivers-2">
+                <i class="bi bi-cart-plus"></i> Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       4. FOOTER: 3 columnas (col-md-4), se apilan en móvil
+       ========================================================= -->
+  <footer class="bg-dark text-light pt-5 pb-3" id="contacto">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Columna 1: información de la tienda -->
+        <div class="col-md-4">
+          <h5 class="fw-bold"><i class="bi bi-controller text-morado"></i> GameStore</h5>
+          <p class="text-secondary small mb-3">Tu tienda de videojuegos de confianza.</p>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><i class="bi bi-geo-alt text-morado"></i> Av. Principal #123, Santa Cruz de la Sierra</li>
+            <li class="mb-2"><i class="bi bi-telephone text-morado"></i> +591 700-00000</li>
+            <li class="mb-2"><i class="bi bi-envelope text-morado"></i> contacto@gamestore.com</li>
+          </ul>
+        </div>
+
+        <!-- Columna 2: enlaces rápidos -->
+        <div class="col-md-4">
+          <h5 class="fw-bold">Enlaces rápidos</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="#" class="link-footer">Inicio</a></li>
+            <li class="mb-2"><a href="#catalogo" class="link-footer">Catálogo</a></li>
+            <li class="mb-2"><a href="#" class="link-footer">Ofertas</a></li>
+            <li class="mb-2"><a href="#" class="link-footer">Preguntas frecuentes</a></li>
+            <li class="mb-2"><a href="#contacto" class="link-footer">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: redes sociales -->
+        <div class="col-md-4">
+          <h5 class="fw-bold">Síguenos</h5>
+          <p class="text-secondary small">Entérate de lanzamientos y ofertas.</p>
+          <div class="d-flex gap-3 fs-4">
+            <a href="#" class="link-footer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="link-footer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="link-footer" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+            <a href="#" class="link-footer" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="border-secondary mt-4">
+      <p class="text-center text-secondary small mb-0">&copy; 2026 GameStore. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       5. MODAL DE DETALLES (uno solo, reutilizable)
+       script.js lo llena con los datos del juego elegido (js/productos.js)
+       ========================================================= -->
+  <div class="modal fade" id="modalJuego" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true" data-bs-theme="dark">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content modal-gamestore">
+        <button type="button" class="btn-close btn-cerrar-modal" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        <div class="modal-body">
+          <img id="modalImagen" src="" alt="" class="modal-banner">
+          <div id="modalBadges" class="mb-2"></div>
+          <h3 class="modal-title fw-bold mb-3" id="modalTitulo">Juego</h3>
+
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <p id="modalDescripcion" class="text-secondary-emphasis"></p>
+            </div>
+            <div class="col-lg-5">
+              <ul class="list-unstyled small ficha-tecnica mb-0">
+                <li><i class="bi bi-building"></i> <span class="text-secondary">Desarrollador:</span> <span id="modalDesarrollador"></span></li>
+                <li><i class="bi bi-calendar-event"></i> <span class="text-secondary">Lanzamiento:</span> <span id="modalLanzamiento"></span></li>
+                <li><i class="bi bi-shield-check"></i> <span class="text-secondary">Clasificación:</span> <span id="modalClasificacion"></span></li>
+                <li><i class="bi bi-people"></i> <span class="text-secondary">Jugadores:</span> <span id="modalJugadores"></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <h5 class="fw-bold mt-4 mb-3">Elige tu edición</h5>
+          <div class="row g-3" id="opcionesEdicion"></div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <div>
+            <small class="text-secondary d-block">Precio</small>
+            <span id="modalPrecio" class="precio">Bs. --</span>
+          </div>
+          <button type="button" id="btnAgregar" class="btn btn-morado">
+            <i class="bi bi-cart-plus"></i> Agregar al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       6. CARRITO LATERAL (offcanvas): se actualiza sin recargar
+       ========================================================= -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCarrito" aria-labelledby="tituloCarrito" data-bs-theme="dark">
+    <div class="offcanvas-header border-bottom border-secondary">
+      <h5 class="offcanvas-title fw-bold" id="tituloCarrito"><i class="bi bi-cart3 text-morado"></i> Tu carrito</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <p id="carritoVacio" class="text-secondary text-center my-auto">
+        <i class="bi bi-cart-x fs-1 d-block mb-2"></i>Tu carrito está vacío.
+      </p>
+      <ul id="listaCarrito" class="list-unstyled mb-0"></ul>
+
+      <div id="pieCarrito" class="mt-auto pt-3 border-top border-secondary d-none">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fs-5">Total</span>
+          <span id="totalCarrito" class="precio">Bs. 0</span>
+        </div>
+        <button id="btnFinalizar" class="btn btn-morado w-100 mb-2"><i class="bi bi-bag-check"></i> Finalizar compra</button>
+        <button id="btnVaciar" class="btn btn-outline-secondary w-100"><i class="bi bi-trash3"></i> Vaciar carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS (incluye Popper: necesario para dropdowns y carousel) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Datos de los juegos (precios, ediciones, detalles) -->
+  <script src="js/productos.js"></script>
+  <!-- Lógica del modal y del carrito -->
+  <script src="js/script.js"></script>
+</body>
+</html>
