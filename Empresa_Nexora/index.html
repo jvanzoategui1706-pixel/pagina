@@ -6,293 +6,373 @@
   <title>NEXORA | Servidores, Desarrollo Web e Infraestructura</title>
   <meta name="description" content="NEXORA: mantenimiento de servidores, desarrollo web a mediana escala y mantenimiento de infraestructura en Santa Cruz de la Sierra.">
   <link rel="icon" href="img/favicon.png">
+
+  <!-- Bootstrap 5 (archivo local, funciona sin internet) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <!-- Estilos propios de NEXORA (colores y detalles) -->
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
-  <!-- ENCABEZADO / MENÚ -->
-  <header class="encabezado">
-    <div class="contenedor nav">
-      <a href="#inicio" class="nav-logo">
-        <img src="img/logo.png" alt="Logo de NEXORA">
+  <!-- ===================== MENÚ (navbar de Bootstrap) ===================== -->
+  <nav class="navbar navbar-expand-lg bg-white fixed-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="#inicio">
+        <img src="img/logo.png" alt="Logo de NEXORA" class="logo-nav">
       </a>
 
-      <!-- Botón hamburguesa solo para celular -->
-      <button class="nav-boton" id="navBoton" aria-label="Abrir menú">☰</button>
+      <!-- Botón hamburguesa: Bootstrap lo muestra solo en pantallas pequeñas -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-      <nav class="nav-menu" id="navMenu">
-        <a href="#inicio">Inicio</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#servicios">Servicios</a>
-        <a href="#proceso">Cómo trabajamos</a>
-        <a href="#equipo">Equipo</a>
-        <a href="#contacto" class="boton boton-chico">Contacto</a>
-      </nav>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proceso">Cómo trabajamos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
+          <li class="nav-item"><a class="btn btn-primary ms-lg-2 my-2 my-lg-0" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
     </div>
-  </header>
+  </nav>
 
-  <!-- INICIO -->
-  <section class="hero" id="inicio">
-    <div class="contenedor hero-contenido">
+  <!-- ===================== INICIO (HERO) ===================== -->
+  <section class="hero text-white" id="inicio">
+    <div class="container">
       <p class="etiqueta">Tecnología que te conecta.</p>
-      <h1>Mantenemos tus servidores, tu web y tu infraestructura funcionando.</h1>
-      <p class="hero-texto">
+      <h1 class="fw-bold mb-3">Mantenemos tus servidores, tu web y tu infraestructura funcionando.</h1>
+      <p class="lead mb-4 hero-texto">
         En NEXORA cuidamos la parte técnica de tu negocio para que tú te enfoques en tus clientes.
         Soporte para pequeñas y medianas empresas e instituciones de Santa Cruz de la Sierra.
       </p>
-      <div class="hero-botones">
-        <a href="#servicios" class="boton">Ver servicios</a>
-        <a href="#contacto" class="boton boton-borde">Solicitar diagnóstico</a>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="#servicios" class="btn btn-primary btn-lg">Ver servicios</a>
+        <a href="#contacto" class="btn btn-outline-light btn-lg">Solicitar diagnóstico</a>
       </div>
     </div>
   </section>
 
-  <!-- CIFRAS -->
+  <!-- ===================== CIFRAS ===================== -->
   <!-- Cambia los números en el atributo data-numero -->
-  <section class="cifras">
-    <div class="contenedor cifras-grid">
-      <div class="cifra">
-        <span class="cifra-numero" data-numero="99">0</span><span class="cifra-unidad">%</span>
-        <p>Disponibilidad objetivo de servidores</p>
-      </div>
-      <div class="cifra">
-        <span class="cifra-numero" data-numero="24">0</span><span class="cifra-unidad">/7</span>
-        <p>Monitoreo de servicios</p>
-      </div>
-      <div class="cifra">
-        <span class="cifra-numero" data-numero="3">0</span>
-        <p>Áreas de servicio</p>
-      </div>
-      <div class="cifra">
-        <span class="cifra-numero" data-numero="4">0</span>
-        <p>Etapas en cada proyecto</p>
+  <section class="cifras py-4">
+    <div class="container">
+      <div class="row text-center g-3">
+        <div class="col-6 col-md-3">
+          <span class="cifra-numero" data-numero="99">0</span><span class="cifra-numero">%</span>
+          <p class="text-secondary mb-0">Disponibilidad objetivo de servidores</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <span class="cifra-numero" data-numero="24">0</span><span class="cifra-numero">/7</span>
+          <p class="text-secondary mb-0">Monitoreo de servicios</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <span class="cifra-numero" data-numero="3">0</span>
+          <p class="text-secondary mb-0">Áreas de servicio</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <span class="cifra-numero" data-numero="4">0</span>
+          <p class="text-secondary mb-0">Etapas en cada proyecto</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!--  NOSOTROS -->
-  <section class="seccion" id="nosotros">
-    <div class="contenedor">
+  <!-- ===================== NOSOTROS ===================== -->
+  <section class="py-5" id="nosotros">
+    <div class="container py-lg-4">
       <p class="etiqueta">01 / Nuestra empresa</p>
-      <h2>Misión y visión</h2>
-      <p class="subtitulo">Soluciones tecnológicas confiables para negocios e instituciones.</p>
+      <h2 class="fw-bold">Misión y visión</h2>
+      <p class="text-secondary mb-4">Soluciones tecnológicas confiables para negocios e instituciones.</p>
 
-      <div class="grid-2">
-        <article class="tarjeta">
-          <h3>Misión</h3>
-          <p>
-            Brindar servicios de mantenimiento de servidores, desarrollo web e infraestructura
-            que permitan a nuestros clientes trabajar sin interrupciones y fortalecer su presencia digital.
-          </p>
-        </article>
-        <article class="tarjeta">
-          <h3>Visión</h3>
-          <p>
-            Ser una empresa reconocida por ofrecer soluciones tecnológicas confiables, creativas
-            y adaptadas a las necesidades de los negocios e instituciones de Santa Cruz de la Sierra.
-          </p>
-        </article>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card tarjeta h-100">
+            <div class="card-body p-4">
+              <h3 class="h5 card-title">Misión</h3>
+              <p class="card-text">
+                Brindar servicios de mantenimiento de servidores, desarrollo web e infraestructura
+                que permitan a nuestros clientes trabajar sin interrupciones y fortalecer su presencia digital.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card tarjeta h-100">
+            <div class="card-body p-4">
+              <h3 class="h5 card-title">Visión</h3>
+              <p class="card-text">
+                Ser una empresa reconocida por ofrecer soluciones tecnológicas confiables, creativas
+                y adaptadas a las necesidades de los negocios e instituciones de Santa Cruz de la Sierra.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SERVICIOS -->
-  <section class="seccion seccion-gris" id="servicios">
-    <div class="contenedor">
+  <!-- ===================== SERVICIOS ===================== -->
+  <section class="py-5 bg-light" id="servicios">
+    <div class="container py-lg-4">
       <p class="etiqueta">02 / Oferta comercial</p>
-      <h2>Nuestros servicios</h2>
-      <p class="subtitulo">Tres áreas para que tu tecnología funcione bien todos los días.</p>
+      <h2 class="fw-bold">Nuestros servicios</h2>
+      <p class="text-secondary mb-4">Tres áreas para que tu tecnología funcione bien todos los días.</p>
 
-      <div class="grid-3">
+      <div class="row g-4">
         <!-- Servicio 1 -->
-        <article class="tarjeta servicio">
-          <div class="icono">🖥️</div>
-          <h3>Mantenimiento de servidores</h3>
-          <p>Mantenemos tus servidores actualizados, seguros y disponibles.</p>
-          <ul class="lista">
-            <li>Actualizaciones y parches de seguridad</li>
-            <li>Copias de respaldo programadas</li>
-            <li>Monitoreo de rendimiento</li>
-            <li>Gestión de usuarios y permisos</li>
-          </ul>
-        </article>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tarjeta h-100">
+            <div class="card-body p-4">
+              <div class="icono">🖥️</div>
+              <h3 class="h5 card-title">Mantenimiento de servidores</h3>
+              <p class="card-text">Mantenemos tus servidores actualizados, seguros y disponibles.</p>
+              <ul class="text-secondary">
+                <li>Actualizaciones y parches de seguridad</li>
+                <li>Copias de respaldo programadas</li>
+                <li>Monitoreo de rendimiento</li>
+                <li>Gestión de usuarios y permisos</li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
         <!-- Servicio 2 -->
-        <article class="tarjeta servicio">
-          <div class="icono">💻</div>
-          <h3>Desarrollo web a mediana escala</h3>
-          <p>Creamos sitios y sistemas web a la medida de tu negocio.</p>
-          <ul class="lista">
-            <li>Sitios corporativos y catálogos</li>
-            <li>Sistemas web con base de datos</li>
-            <li>Diseño responsive</li>
-            <li>Integración con WhatsApp y formularios</li>
-          </ul>
-        </article>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tarjeta h-100">
+            <div class="card-body p-4">
+              <div class="icono">💻</div>
+              <h3 class="h5 card-title">Desarrollo web a mediana escala</h3>
+              <p class="card-text">Creamos sitios y sistemas web a la medida de tu negocio.</p>
+              <ul class="text-secondary">
+                <li>Sitios corporativos y catálogos</li>
+                <li>Sistemas web con base de datos</li>
+                <li>Diseño responsive</li>
+                <li>Integración con WhatsApp y formularios</li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
         <!-- Servicio 3 -->
-        <article class="tarjeta servicio">
-          <div class="icono">🌐</div>
-          <h3>Mantenimiento de infraestructura</h3>
-          <p>Revisamos y ordenamos la red y los equipos de tu oficina.</p>
-          <ul class="lista">
-            <li>Revisión de redes y cableado</li>
-            <li>Mantenimiento preventivo de equipos</li>
-            <li>Configuración de routers y switches</li>
-            <li>Inventario y documentación técnica</li>
-          </ul>
-        </article>
+        <div class="col-md-6 col-lg-4">
+          <div class="card tarjeta h-100">
+            <div class="card-body p-4">
+              <div class="icono">🌐</div>
+              <h3 class="h5 card-title">Mantenimiento de infraestructura</h3>
+              <p class="card-text">Revisamos y ordenamos la red y los equipos de tu oficina.</p>
+              <ul class="text-secondary">
+                <li>Revisión de redes y cableado</li>
+                <li>Mantenimiento preventivo de equipos</li>
+                <li>Configuración de routers y switches</li>
+                <li>Inventario y documentación técnica</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- el porque de NEXORA -->
-  <section class="seccion">
-    <div class="contenedor">
+  <!-- ===================== ¿POR QUÉ ELEGIRNOS? ===================== -->
+  <section class="py-5">
+    <div class="container py-lg-4">
       <p class="etiqueta">03 / Diferenciación</p>
-      <h2>¿Por qué elegir NEXORA?</h2>
-      <p class="subtitulo">Nuestro compromiso es entregar soluciones útiles, claras y acordes con cada cliente.</p>
+      <h2 class="fw-bold">¿Por qué elegir NEXORA?</h2>
+      <p class="text-secondary mb-4">Nuestro compromiso es entregar soluciones útiles, claras y acordes con cada cliente.</p>
 
-      <div class="grid-4">
-        <div class="ventaja">
-          <h3>Soluciones personalizadas</h3>
-          <p>Trabajamos según las necesidades de cada negocio.</p>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="ventaja h-100">
+            <h3 class="h6 fw-bold">Soluciones personalizadas</h3>
+            <p class="text-secondary mb-0">Trabajamos según las necesidades de cada negocio.</p>
+          </div>
         </div>
-        <div class="ventaja">
-          <h3>Facilidad de uso</h3>
-          <p>Priorizamos sistemas claros y fáciles de usar.</p>
+        <div class="col-sm-6 col-lg-3">
+          <div class="ventaja h-100">
+            <h3 class="h6 fw-bold">Facilidad de uso</h3>
+            <p class="text-secondary mb-0">Priorizamos sistemas claros y fáciles de usar.</p>
+          </div>
         </div>
-        <div class="ventaja">
-          <h3>Comunicación directa</h3>
-          <p>Te mantenemos informado durante todo el servicio.</p>
+        <div class="col-sm-6 col-lg-3">
+          <div class="ventaja h-100">
+            <h3 class="h6 fw-bold">Comunicación directa</h3>
+            <p class="text-secondary mb-0">Te mantenemos informado durante todo el servicio.</p>
+          </div>
         </div>
-        <div class="ventaja">
-          <h3>Calidad y pruebas</h3>
-          <p>Probamos todo antes de entregar.</p>
+        <div class="col-sm-6 col-lg-3">
+          <div class="ventaja h-100">
+            <h3 class="h6 fw-bold">Calidad y pruebas</h3>
+            <p class="text-secondary mb-0">Probamos todo antes de entregar.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- el como trabajamos -->
-  <section class="seccion seccion-azul" id="proceso">
-    <div class="contenedor">
+  <!-- ===================== CÓMO TRABAJAMOS ===================== -->
+  <section class="py-5 seccion-azul text-white" id="proceso">
+    <div class="container py-lg-4">
       <p class="etiqueta etiqueta-clara">04 / Plan de trabajo</p>
-      <h2>Cómo trabajamos</h2>
-      <p class="subtitulo">Del diagnóstico a la entrega, en cuatro pasos.</p>
+      <h2 class="fw-bold">Cómo trabajamos</h2>
+      <p class="texto-claro mb-4">Del diagnóstico a la entrega, en cuatro pasos.</p>
 
-      <div class="grid-4">
-        <div class="paso">
-          <span class="paso-numero">01</span>
-          <h3>Diagnóstico</h3>
-          <p>Revisamos tus servidores, tu red o tu sitio y detectamos qué necesitas.</p>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="paso h-100">
+            <span class="paso-numero">01</span>
+            <h3 class="h5">Diagnóstico</h3>
+            <p class="texto-claro mb-0">Revisamos tus servidores, tu red o tu sitio y detectamos qué necesitas.</p>
+          </div>
         </div>
-        <div class="paso">
-          <span class="paso-numero">02</span>
-          <h3>Diseño</h3>
-          <p>Preparamos un plan de trabajo con tiempos y alcance claros.</p>
+        <div class="col-sm-6 col-lg-3">
+          <div class="paso h-100">
+            <span class="paso-numero">02</span>
+            <h3 class="h5">Diseño</h3>
+            <p class="texto-claro mb-0">Preparamos un plan de trabajo con tiempos y alcance claros.</p>
+          </div>
         </div>
-        <div class="paso">
-          <span class="paso-numero">03</span>
-          <h3>Desarrollo</h3>
-          <p>Ejecutamos el mantenimiento o construimos la solución.</p>
+        <div class="col-sm-6 col-lg-3">
+          <div class="paso h-100">
+            <span class="paso-numero">03</span>
+            <h3 class="h5">Desarrollo</h3>
+            <p class="texto-claro mb-0">Ejecutamos el mantenimiento o construimos la solución.</p>
+          </div>
         </div>
-        <div class="paso">
-          <span class="paso-numero">04</span>
-          <h3>Pruebas y entrega</h3>
-          <p>Verificamos que todo funcione y te entregamos la documentación.</p>
+        <div class="col-sm-6 col-lg-3">
+          <div class="paso h-100">
+            <span class="paso-numero">04</span>
+            <h3 class="h5">Pruebas y entrega</h3>
+            <p class="texto-claro mb-0">Verificamos que todo funcione y te entregamos la documentación.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EQUIPO -->
-  <section class="seccion" id="equipo">
-    <div class="contenedor">
+  <!-- ===================== EQUIPO ===================== -->
+  <section class="py-5" id="equipo">
+    <div class="container py-lg-4">
       <p class="etiqueta">05 / Nuestro equipo</p>
-      <h2>Integrantes y responsabilidades</h2>
-      <p class="subtitulo">Un equipo con funciones complementarias para cada etapa del proyecto.</p>
+      <h2 class="fw-bold">Integrantes y responsabilidades</h2>
+      <p class="text-secondary mb-4">Un equipo con funciones complementarias para cada etapa del proyecto.</p>
 
-      <div class="grid-3">
-        <article class="tarjeta persona">
-          <div class="avatar">JV</div>
-          <h3>Jhosef Viveros</h3>
-          <p class="cargo">Líder de proyecto</p>
-          <p>Coordina las actividades, organiza los plazos y desarrolla la estructura del sitio.</p>
-        </article>
-        <article class="tarjeta persona">
-          <div class="avatar">CA</div>
-          <h3>Camila Alvarez</h3>
-          <p class="cargo">Diseño UI/UX</p>
-          <p>Define la identidad visual, diseña las interfaces y cuida la experiencia de usuario.</p>
-        </article>
-        <article class="tarjeta persona">
-          <div class="avatar">CC</div>
-          <h3>Cristian Camacho</h3>
-          <p class="cargo">Análisis y calidad</p>
-          <p>Identifica requisitos, organiza contenidos y realiza pruebas de funcionamiento.</p>
-        </article>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card tarjeta h-100 text-center">
+            <div class="card-body p-4">
+              <div class="avatar">JV</div>
+              <h3 class="h5">Jhosef Viveros</h3>
+              <p class="cargo">Líder de proyecto</p>
+              <p class="card-text">Coordina las actividades, organiza los plazos y desarrolla la estructura del sitio.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card tarjeta h-100 text-center">
+            <div class="card-body p-4">
+              <div class="avatar">CA</div>
+              <h3 class="h5">Camila Alvarez</h3>
+              <p class="cargo">Diseño UI/UX</p>
+              <p class="card-text">Define la identidad visual, diseña las interfaces y cuida la experiencia de usuario.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card tarjeta h-100 text-center">
+            <div class="card-body p-4">
+              <div class="avatar">CC</div>
+              <h3 class="h5">Cristian Camacho</h3>
+              <p class="cargo">Análisis y calidad</p>
+              <p class="card-text">Identifica requisitos, organiza contenidos y realiza pruebas de funcionamiento.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACTO -->
-  <section class="seccion seccion-gris" id="contacto">
-    <div class="contenedor grid-2 contacto">
-      <div>
-        <p class="etiqueta">06 / Contacto</p>
-        <h2>Conectamos tu negocio con nuevas oportunidades.</h2>
-        <p class="subtitulo">Escríbenos y te ayudamos con tu servidor, tu web o tu red.</p>
+  <!-- ===================== CONTACTO ===================== -->
+  <section class="py-5 bg-light" id="contacto">
+    <div class="container py-lg-4">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-6">
+          <p class="etiqueta">06 / Contacto</p>
+          <h2 class="fw-bold">Conectamos tu negocio con nuevas oportunidades.</h2>
+          <p class="text-secondary">Escríbenos y te ayudamos con tu servidor, tu web o tu red.</p>
 
-        <!-- datos de contacto -->
-        <ul class="datos-contacto">
-          <li><strong>WhatsApp:</strong> +591 70000000</li>
-          <li><strong>Correo:</strong> contacto@nexora.com</li>
-          <li><strong>Ubicación:</strong> Santa Cruz de la Sierra, Bolivia</li>
-        </ul>
+          <!-- ✏️ CAMBIA AQUÍ tus datos de contacto -->
+          <ul class="list-unstyled">
+            <li class="mb-2"><strong>WhatsApp:</strong> +591 70000000</li>
+            <li class="mb-2"><strong>Correo:</strong> contacto@nexora.com</li>
+            <li class="mb-2"><strong>Ubicación:</strong> Santa Cruz de la Sierra, Bolivia</li>
+          </ul>
 
-        <!--número en el enlace: wa.me/591XXXXXXXX -->
-        <a href="https://wa.me/59170000000" target="_blank" class="boton boton-whatsapp">
-          Escribir por WhatsApp
-        </a>
+          <!-- ✏️ CAMBIA el número en el enlace: wa.me/591XXXXXXXX -->
+          <a href="https://wa.me/59170000000" target="_blank" class="btn btn-success btn-lg mt-2">
+            Escribir por WhatsApp
+          </a>
+        </div>
+
+        <div class="col-lg-6">
+          <form class="card border-0 shadow-sm p-4" id="formulario" novalidate>
+            <div class="mb-3">
+              <label for="nombre" class="form-label fw-semibold">Nombre</label>
+              <input type="text" id="nombre" class="form-control" placeholder="Tu nombre">
+              <div class="invalid-feedback">Escribe tu nombre.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="correo" class="form-label fw-semibold">Correo</label>
+              <input type="email" id="correo" class="form-control" placeholder="tucorreo@ejemplo.com">
+              <div class="invalid-feedback">Escribe un correo válido.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="servicio" class="form-label fw-semibold">Servicio de interés</label>
+              <select id="servicio" class="form-select">
+                <option value="">Selecciona un servicio</option>
+                <option>Mantenimiento de servidores</option>
+                <option>Desarrollo web</option>
+                <option>Mantenimiento de infraestructura</option>
+              </select>
+              <div class="invalid-feedback">Elige un servicio.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="mensaje" class="form-label fw-semibold">Mensaje</label>
+              <textarea id="mensaje" class="form-control" rows="4" placeholder="Cuéntanos qué necesitas"></textarea>
+              <div class="invalid-feedback">Escribe tu mensaje.</div>
+            </div>
+
+            <!-- Mensaje de éxito (se muestra con JavaScript) -->
+            <div class="alert alert-success d-none" id="formExito"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100">Enviar consulta</button>
+          </form>
+        </div>
       </div>
-
-      <form class="formulario" id="formulario" novalidate>
-        <label for="nombre">Nombre</label>
-        <input type="text" id="nombre" placeholder="Tu nombre">
-
-        <label for="correo">Correo</label>
-        <input type="email" id="correo" placeholder="tucorreo@ejemplo.com">
-
-        <label for="servicio">Servicio de interés</label>
-        <select id="servicio">
-          <option value="">Selecciona un servicio</option>
-          <option>Mantenimiento de servidores</option>
-          <option>Desarrollo web</option>
-          <option>Mantenimiento de infraestructura</option>
-        </select>
-
-        <label for="mensaje">Mensaje</label>
-        <textarea id="mensaje" rows="4" placeholder="Cuéntanos qué necesitas"></textarea>
-
-        <p class="form-mensaje" id="formMensaje"></p>
-        <button type="submit" class="boton boton-completo">Enviar consulta</button>
-      </form>
     </div>
   </section>
 
-  <!-- PIE DE PÁGINA -->
-  <footer class="pie">
-    <div class="contenedor pie-contenido">
-      <img src="img/logo-blanco.png" alt="Logo de NEXORA" class="pie-logo">
-      <p>Tecnología que te conecta.</p>
-      <p class="pie-copy">© <span id="anio"></span> NEXORA · Proyecto Diseño Web I</p>
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="pie text-center py-5">
+    <div class="container">
+      <img src="img/logo-blanco.png" alt="Logo de NEXORA" class="pie-logo mb-2">
+      <p class="mb-1">Tecnología que te conecta.</p>
+      <p class="small mb-0 opacity-75">© <span id="anio"></span> NEXORA · Proyecto Diseño Web I</p>
     </div>
   </footer>
 
   <!-- Botón para volver arriba -->
   <a href="#inicio" class="arriba" id="arriba" aria-label="Volver arriba">↑</a>
 
+  <!-- Bootstrap JS (necesario para el menú hamburguesa) -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <!-- Funciones propias -->
   <script src="js/script.js"></script>
 </body>
 </html>

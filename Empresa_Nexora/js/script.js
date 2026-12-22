@@ -1,29 +1,26 @@
-/* 
+/* =========================================================
    NEXORA - Funciones del sitio
-   1. Menú hamburguesa (celular)
+   (El menú hamburguesa ahora lo maneja Bootstrap)
+   1. Cerrar el menú al tocar un enlace (celular)
    2. Botón "volver arriba"
    3. Contador de cifras
    4. Animación al aparecer las tarjetas
    5. Validación del formulario de contacto
    6. Año actual en el pie de página
-    */
+   ========================================================= */
 
-/*  1. Menú hamburguesa  */
-const navBoton = document.getElementById("navBoton");
+/* ---------- 1. Cerrar el menú al tocar un enlace ---------- */
 const navMenu = document.getElementById("navMenu");
 
-navBoton.addEventListener("click", function () {
-  navMenu.classList.toggle("abierto");
-});
-
-// Cierra el menú al tocar un enlace
-document.querySelectorAll(".nav-menu a").forEach(function (enlace) {
+document.querySelectorAll("#navMenu a").forEach(function (enlace) {
   enlace.addEventListener("click", function () {
-    navMenu.classList.remove("abierto");
+    if (navMenu.classList.contains("show")) {
+      bootstrap.Collapse.getOrCreateInstance(navMenu).hide();
+    }
   });
 });
 
-/*  2. Botón volver arriba  */
+/* ---------- 2. Botón volver arriba ---------- */
 const botonArriba = document.getElementById("arriba");
 
 window.addEventListener("scroll", function () {
@@ -34,7 +31,7 @@ window.addEventListener("scroll", function () {
   }
 });
 
-/*  3. Contador de cifras  */
+/* ---------- 3. Contador de cifras ---------- */
 // Sube cada número desde 0 hasta el valor de data-numero
 function animarNumero(elemento) {
   const final = Number(elemento.dataset.numero);
@@ -51,8 +48,7 @@ function animarNumero(elemento) {
   }, 30);
 }
 
-/*  4. Animación al aparecer  */
-// Elementos que aparecen suavemente al bajar
+/* ---------- 4. Animación al aparecer ---------- */
 const animados = document.querySelectorAll(".tarjeta, .ventaja, .paso");
 animados.forEach(function (el) {
   el.classList.add("oculto");
@@ -64,7 +60,7 @@ const observador = new IntersectionObserver(function (entradas) {
     if (entrada.isIntersecting) {
       const el = entrada.target;
 
-      if (el.classList.contains("cifra-numero")) {
+      if (el.dataset.numero) {
         animarNumero(el);
       } else {
         el.classList.add("visible");
@@ -75,56 +71,55 @@ const observador = new IntersectionObserver(function (entradas) {
 }, { threshold: 0.2 });
 
 animados.forEach(function (el) { observador.observe(el); });
-document.querySelectorAll(".cifra-numero").forEach(function (el) {
+document.querySelectorAll("[data-numero]").forEach(function (el) {
   observador.observe(el);
 });
 
-/*  5. Validación del formulario  */
+/* ---------- 5. Validación del formulario ---------- */
+// Usa las clases de Bootstrap: "is-invalid" pinta el campo en rojo
+// y muestra el texto de "invalid-feedback" que está debajo.
 const formulario = document.getElementById("formulario");
-const formMensaje = document.getElementById("formMensaje");
+const formExito = document.getElementById("formExito");
 
 formulario.addEventListener("submit", function (evento) {
-  evento.preventDefault(); 
+  evento.preventDefault(); // Evita que la página se recargue
 
   const nombre = document.getElementById("nombre");
   const correo = document.getElementById("correo");
   const servicio = document.getElementById("servicio");
   const mensaje = document.getElementById("mensaje");
 
-  const campos = [nombre, correo, servicio, mensaje];
+  const formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   let hayError = false;
 
-  campos.forEach(function (campo) {
+  // Revisa que ningún campo esté vacío
+  [nombre, servicio, mensaje].forEach(function (campo) {
     if (campo.value.trim() === "") {
-      campo.classList.add("error");
+      campo.classList.add("is-invalid");
       hayError = true;
     } else {
-      campo.classList.remove("error");
+      campo.classList.remove("is-invalid");
     }
   });
 
   // Revisa que el correo tenga formato válido
-  const formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (correo.value.trim() !== "" && !formatoCorreo.test(correo.value)) {
-    correo.classList.add("error");
-    mostrarMensaje("Escribe un correo válido.", "mal");
-    return;
+  if (!formatoCorreo.test(correo.value.trim())) {
+    correo.classList.add("is-invalid");
+    hayError = true;
+  } else {
+    correo.classList.remove("is-invalid");
   }
 
   if (hayError) {
-    mostrarMensaje("Completa todos los campos.", "mal");
+    formExito.classList.add("d-none");
     return;
   }
 
   // Todo correcto
-  mostrarMensaje("¡Gracias, " + nombre.value.trim() + "! Te contactaremos pronto.", "bien");
+  formExito.textContent = "¡Gracias, " + nombre.value.trim() + "! Te contactaremos pronto.";
+  formExito.classList.remove("d-none");
   formulario.reset();
 });
 
-function mostrarMensaje(texto, tipo) {
-  formMensaje.textContent = texto;
-  formMensaje.className = "form-mensaje " + tipo;
-}
-
-/*  6. Año actual  */
+/* ---------- 6. Año actual ---------- */
 document.getElementById("anio").textContent = new Date().getFullYear();
