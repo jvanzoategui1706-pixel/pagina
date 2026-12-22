@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EduOnline: cursos en línea de programación, datos, ofimática, marketing y matemáticas.">
+  <title>EduOnline | Cursos en línea</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- Bootstrap 5 por CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons: carrito y redes sociales -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Tipografías: Bricolage Grotesque (títulos) y Atkinson Hyperlegible (texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+  <!-- Estilos propios: van después de Bootstrap para poder modificarlo -->
+  <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#cursos">Saltar a los cursos</a>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg bg-white sticky-top" aria-label="Menú principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/logo.svg" width="36" height="36" alt="">
+        EduOnline
+      </a>
+      <!-- Carrito y hamburguesa: siempre visibles. order-lg-last los manda al final en escritorio -->
+      <div class="d-flex gap-2 order-lg-last ms-lg-4">
+        <button class="btn btn-primary btn-carrito" type="button" data-bs-toggle="offcanvas" data-bs-target="#panelCarrito" aria-controls="panelCarrito">
+          <i class="bi bi-cart3" aria-hidden="true"></i>
+          <span class="visually-hidden">Ver carrito, cursos elegidos:</span>
+          <span id="contadorCarrito">0</span>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categorías</a>
+            <ul class="dropdown-menu dropdown-menu-lg-end">
+              <li><a class="dropdown-item" href="#curso-web">Programación</a></li>
+              <li><a class="dropdown-item" href="#curso-datos">Datos</a></li>
+              <li><a class="dropdown-item" href="#curso-office">Ofimática</a></li>
+              <li><a class="dropdown-item" href="#curso-marketing">Marketing</a></li>
+              <li><a class="dropdown-item" href="#curso-algebra">Matemáticas</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Plataformas</a>
+            <ul class="dropdown-menu dropdown-menu-lg-end">
+              <li><a class="dropdown-item" href="#aula-virtual">Aula virtual</a></li>
+              <li><a class="dropdown-item" href="#clases-en-vivo">Clases en vivo</a></li>
+              <li><a class="dropdown-item" href="#videos-grabados">Videos grabados</a></li>
+              <li><a class="dropdown-item" href="#app-movil">App móvil</a></li>
+              <li><a class="dropdown-item" href="#comunidad">Comunidad</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Nosotros</a>
+            <ul class="dropdown-menu dropdown-menu-lg-end">
+              <li><a class="dropdown-item" href="#quienes-somos">Quiénes somos</a></li>
+              <li><a class="dropdown-item" href="#como-ensenamos">Cómo enseñamos</a></li>
+              <li><a class="dropdown-item" href="#certificados">Certificados</a></li>
+              <li><a class="dropdown-item" href="#contacto">Contacto</a></li>
+              <li><a class="dropdown-item" href="#redes">Redes sociales</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <h1 class="visually-hidden">EduOnline, cursos en línea</h1>
+
+    <!-- ===== CAROUSEL: cambia cada 4000 ms (4 segundos) ===== -->
+    <section id="carouselCursos" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000" aria-label="Cursos destacados">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselCursos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Ver curso 1: Desarrollo web"></button>
+        <button type="button" data-bs-target="#carouselCursos" data-bs-slide-to="1" aria-label="Ver curso 2: Análisis de datos"></button>
+        <button type="button" data-bs-target="#carouselCursos" data-bs-slide-to="2" aria-label="Ver curso 3: Microsoft Office"></button>
+        <button type="button" data-bs-target="#carouselCursos" data-bs-slide-to="3" aria-label="Ver curso 4: Desarrollo de apps móviles"></button>
+        <button type="button" data-bs-target="#carouselCursos" data-bs-slide-to="4" aria-label="Ver curso 5: Marketing digital"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item slide-web active">
+          <img src="img/desarrollo-web.jpg" class="slide-img" width="900" height="600" alt="Escudos de JavaScript, HTML5 y CSS3 junto a un cocodrilo ilustrado">
+          <div class="carousel-caption">
+            <h2>Publica tu primera página web</h2>
+            <p>Aprende HTML, CSS y JavaScript creando un sitio desde cero.</p>
+            <a class="btn btn-primary btn-lg" href="#curso-web">Ver curso</a>
+          </div>
+        </div>
+        <div class="carousel-item slide-datos">
+          <img src="img/analisis-datos.jpg" class="slide-img" width="900" height="600" alt="Logotipos de Excel, SQL, Python, Power BI y Tableau">
+          <div class="carousel-caption">
+            <h2>Haz que los datos hablen</h2>
+            <p>Domina Excel, SQL, Python, Power BI y Tableau en un solo curso.</p>
+            <a class="btn btn-primary btn-lg" href="#curso-datos">Ver curso</a>
+          </div>
+        </div>
+        <div class="carousel-item slide-office">
+          <img src="img/office.jpg" class="slide-img" width="900" height="600" alt="Texto Aprende Office con los íconos de Word, Excel y PowerPoint">
+          <div class="carousel-caption">
+            <h2>Aprende Office desde cero</h2>
+            <p>Word, Excel y PowerPoint para el estudio y el trabajo.</p>
+            <a class="btn btn-primary btn-lg" href="#curso-office">Ver curso</a>
+          </div>
+        </div>
+        <div class="carousel-item slide-apps">
+          <img src="img/apps-moviles.jpg" class="slide-img" width="900" height="600" alt="Celular con íconos de aplicaciones que salen de la pantalla">
+          <div class="carousel-caption">
+            <h2>Lleva tu idea al celular</h2>
+            <p>Crea aplicaciones para Android y iPhone paso a paso.</p>
+            <a class="btn btn-primary btn-lg" href="#curso-apps">Ver curso</a>
+          </div>
+        </div>
+        <div class="carousel-item slide-marketing">
+          <img src="img/marketing-digital.jpg" class="slide-img" width="900" height="600" alt="Mujer con una laptop rodeada de íconos de marketing">
+          <div class="carousel-caption">
+            <h2>Consigue clientes en redes</h2>
+            <p>Planifica campañas y mide qué publicaciones venden de verdad.</p>
+            <a class="btn btn-primary btn-lg" href="#curso-marketing">Ver curso</a>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselCursos" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselCursos" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+      <button type="button" class="btn btn-sm btn-light btn-pausa" id="btnPausa">Pausar</button>
+    </section>
+
+    <!-- ===== TARJETAS: 1 columna en móvil, 2 en tablet, 3 en escritorio ===== -->
+    <section id="cursos" class="seccion">
+      <div class="container">
+        <h2>Elige tu próximo curso</h2>
+        <p class="entrada">Pagas una sola vez y estudias a tu ritmo. Toca la imagen de un curso para ver su contenido y sus planes.</p>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          <div class="col">
+            <article class="card h-100" id="curso-web">
+              <button type="button" class="abrir-detalle" data-detalle="web">
+                <img src="img/desarrollo-web.jpg" class="card-img-top" width="900" height="600" loading="lazy" alt="Escudos de JavaScript, HTML5 y CSS3 junto a un cocodrilo ilustrado">
+                <span class="badge text-bg-success etiqueta-carrito d-none" data-en-carrito="web">En tu carrito</span>
+                <span class="ver-detalles">Ver detalles</span>
+              </button>
+              <div class="card-body d-flex flex-column">
+                <div class="mb-2">
+                  <span class="badge nivel-principiante">Principiante</span>
+                  <span class="badge categoria">Programación</span>
+                </div>
+                <h3 class="card-title">Desarrollo web</h3>
+                <p class="card-text">Crea páginas que se adaptan a cualquier pantalla con HTML, CSS y JavaScript.</p>
+                <div class="mt-auto">
+                  <p class="duracion">Duración: 40 horas</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="precio" data-precio-de="web">Bs 350</span>
+                    <button type="button" class="btn btn-primary btn-inscribir" data-id="web" aria-label="Inscribirse en Desarrollo web">Inscribirse</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100" id="curso-datos">
+              <button type="button" class="abrir-detalle" data-detalle="datos">
+                <img src="img/analisis-datos.jpg" class="card-img-top" width="900" height="600" loading="lazy" alt="Logotipos de Excel, SQL, Python, Power BI y Tableau">
+                <span class="badge text-bg-success etiqueta-carrito d-none" data-en-carrito="datos">En tu carrito</span>
+                <span class="ver-detalles">Ver detalles</span>
+              </button>
+              <div class="card-body d-flex flex-column">
+                <div class="mb-2">
+                  <span class="badge nivel-intermedio">Intermedio</span>
+                  <span class="badge categoria">Datos</span>
+                </div>
+                <h3 class="card-title">Análisis de datos</h3>
+                <p class="card-text">Convierte tablas en decisiones con Excel, SQL, Python, Power BI y Tableau.</p>
+                <div class="mt-auto">
+                  <p class="duracion">Duración: 48 horas</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="precio" data-precio-de="datos">Bs 480</span>
+                    <button type="button" class="btn btn-primary btn-inscribir" data-id="datos" aria-label="Inscribirse en Análisis de datos">Inscribirse</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100" id="curso-office">
+              <button type="button" class="abrir-detalle" data-detalle="office">
+                <img src="img/office.jpg" class="card-img-top" width="900" height="600" loading="lazy" alt="Texto Aprende Office con los íconos de Word, Excel y PowerPoint">
+                <span class="badge text-bg-success etiqueta-carrito d-none" data-en-carrito="office">En tu carrito</span>
+                <span class="ver-detalles">Ver detalles</span>
+              </button>
+              <div class="card-body d-flex flex-column">
+                <div class="mb-2">
+                  <span class="badge nivel-principiante">Principiante</span>
+                  <span class="badge categoria">Ofimática</span>
+                </div>
+                <h3 class="card-title">Microsoft Office</h3>
+                <p class="card-text">Domina Word, Excel y PowerPoint para tus estudios o tu trabajo.</p>
+                <div class="mt-auto">
+                  <p class="duracion">Duración: 24 horas</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="precio" data-precio-de="office">Bs 220</span>
+                    <button type="button" class="btn btn-primary btn-inscribir" data-id="office" aria-label="Inscribirse en Microsoft Office">Inscribirse</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100" id="curso-apps">
+              <button type="button" class="abrir-detalle" data-detalle="apps">
+                <img src="img/apps-moviles.jpg" class="card-img-top" width="900" height="600" loading="lazy" alt="Celular con íconos de aplicaciones que salen de la pantalla">
+                <span class="badge text-bg-success etiqueta-carrito d-none" data-en-carrito="apps">En tu carrito</span>
+                <span class="ver-detalles">Ver detalles</span>
+              </button>
+              <div class="card-body d-flex flex-column">
+                <div class="mb-2">
+                  <span class="badge nivel-avanzado">Avanzado</span>
+                  <span class="badge categoria">Programación</span>
+                </div>
+                <h3 class="card-title">Desarrollo de apps móviles</h3>
+                <p class="card-text">Diseña y programa aplicaciones para Android y iPhone.</p>
+                <div class="mt-auto">
+                  <p class="duracion">Duración: 60 horas</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="precio" data-precio-de="apps">Bs 420</span>
+                    <button type="button" class="btn btn-primary btn-inscribir" data-id="apps" aria-label="Inscribirse en Desarrollo de apps móviles">Inscribirse</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100" id="curso-marketing">
+              <button type="button" class="abrir-detalle" data-detalle="marketing">
+                <img src="img/marketing-digital.jpg" class="card-img-top" width="900" height="600" loading="lazy" alt="Mujer con una laptop rodeada de íconos de marketing">
+                <span class="badge text-bg-success etiqueta-carrito d-none" data-en-carrito="marketing">En tu carrito</span>
+                <span class="ver-detalles">Ver detalles</span>
+              </button>
+              <div class="card-body d-flex flex-column">
+                <div class="mb-2">
+                  <span class="badge nivel-principiante">Principiante</span>
+                  <span class="badge categoria">Marketing</span>
+                </div>
+                <h3 class="card-title">Marketing digital</h3>
+                <p class="card-text">Planifica campañas en redes sociales y mide qué publicaciones traen clientes.</p>
+                <div class="mt-auto">
+                  <p class="duracion">Duración: 30 horas</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="precio" data-precio-de="marketing">Bs 300</span>
+                    <button type="button" class="btn btn-primary btn-inscribir" data-id="marketing" aria-label="Inscribirse en Marketing digital">Inscribirse</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100" id="curso-algebra">
+              <button type="button" class="abrir-detalle" data-detalle="algebra">
+                <img src="img/algebra-lineal.jpg" class="card-img-top" width="900" height="600" loading="lazy" alt="Lápiz sobre una matriz escrita a mano">
+                <span class="badge text-bg-success etiqueta-carrito d-none" data-en-carrito="algebra">En tu carrito</span>
+                <span class="ver-detalles">Ver detalles</span>
+              </button>
+              <div class="card-body d-flex flex-column">
+                <div class="mb-2">
+                  <span class="badge nivel-intermedio">Intermedio</span>
+                  <span class="badge categoria">Matemáticas</span>
+                </div>
+                <h3 class="card-title">Álgebra lineal</h3>
+                <p class="card-text">Entiende matrices, determinantes y sistemas de ecuaciones paso a paso.</p>
+                <div class="mt-auto">
+                  <p class="duracion">Duración: 36 horas</p>
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="precio" data-precio-de="algebra">Bs 250</span>
+                    <button type="button" class="btn btn-primary btn-inscribir" data-id="algebra" aria-label="Inscribirse en Álgebra lineal">Inscribirse</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLATAFORMAS ===== -->
+    <section id="plataformas" class="seccion seccion-clara">
+      <div class="container">
+        <h2>Estudia desde donde estés</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-5 g-4 mt-1">
+          <div class="col" id="aula-virtual">
+            <h3>Aula virtual</h3>
+            <p>Tus lecciones, tareas y notas en un solo lugar.</p>
+          </div>
+          <div class="col" id="clases-en-vivo">
+            <h3>Clases en vivo</h3>
+            <p>Pregunta al docente en el momento, por videollamada.</p>
+          </div>
+          <div class="col" id="videos-grabados">
+            <h3>Videos grabados</h3>
+            <p>Repasa cada clase cuando quieras.</p>
+          </div>
+          <div class="col" id="app-movil">
+            <h3>App móvil</h3>
+            <p>Sigue tu curso desde el celular.</p>
+          </div>
+          <div class="col" id="comunidad">
+            <h3>Comunidad</h3>
+            <p>Resuelve dudas con otros estudiantes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NOSOTROS ===== -->
+    <section id="nosotros" class="seccion">
+      <div class="container contenedor-texto">
+        <h2>Sobre EduOnline</h2>
+        <div class="accordion mt-4">
+          <div class="accordion-item" id="quienes-somos">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#texto-quienes-somos" aria-expanded="true" aria-controls="texto-quienes-somos">Quiénes somos</button>
+            </h3>
+            <div id="texto-quienes-somos" class="accordion-collapse collapse show">
+              <div class="accordion-body">Somos una empresa boliviana de cursos en línea para personas que estudian mientras trabajan.</div>
+            </div>
+          </div>
+          <div class="accordion-item" id="como-ensenamos">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#texto-como-ensenamos" aria-expanded="false" aria-controls="texto-como-ensenamos">Cómo enseñamos</button>
+            </h3>
+            <div id="texto-como-ensenamos" class="accordion-collapse collapse">
+              <div class="accordion-body">Cada curso se construye alrededor de un proyecto. Terminas con un trabajo que puedes mostrar.</div>
+            </div>
+          </div>
+          <div class="accordion-item" id="certificados">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#texto-certificados" aria-expanded="false" aria-controls="texto-certificados">Certificados</button>
+            </h3>
+            <div id="texto-certificados" class="accordion-collapse collapse">
+              <div class="accordion-body">Al aprobar el proyecto final recibes un certificado digital con tu nombre y las horas del curso.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER: 3 columnas en escritorio, apiladas en móvil ===== -->
+  <footer class="pie">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-lg-4" id="contacto">
+          <h2>EduOnline</h2>
+          <address>
+            Av. Ejemplo 123, Santa Cruz, Bolivia<br>
+            Teléfono: +591 000 00000<br>
+            Correo: <a href="mailto:info@eduonline.example">info@eduonline.example</a>
+          </address>
+        </div>
+        <div class="col-12 col-lg-4">
+          <h2>Enlaces rápidos</h2>
+          <ul class="list-unstyled">
+            <li><a href="#carouselCursos">Destacados</a></li>
+            <li><a href="#cursos">Cursos</a></li>
+            <li><a href="#plataformas">Plataformas</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-4" id="redes">
+          <h2>Redes sociales</h2>
+          <ul class="list-unstyled">
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener"><i class="bi bi-facebook" aria-hidden="true"></i> Facebook</a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener"><i class="bi bi-instagram" aria-hidden="true"></i> Instagram</a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener"><i class="bi bi-tiktok" aria-hidden="true"></i> TikTok</a></li>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="derechos">© 2026 EduOnline. Proyecto académico. NEXORA</p>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL: uno solo, script.js lo llena con el curso elegido ===== -->
+  <div class="modal fade" id="modalCurso" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitulo">Curso</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-5">
+              <img id="modalImagen" src="img/logo.svg" class="img-fluid modal-imagen" alt="">
+            </div>
+            <div class="col-md-7">
+              <div id="modalBadges" class="mb-2"></div>
+              <p id="modalDescripcion"></p>
+              <ul class="list-unstyled mb-0">
+                <li><strong>Duración:</strong> <span id="modalDuracion"></span></li>
+                <li><strong>Requisitos:</strong> <span id="modalRequisitos"></span></li>
+                <li><strong>Proyecto final:</strong> <span id="modalProyecto"></span></li>
+              </ul>
+            </div>
+          </div>
+          <h3 class="mt-4">Qué vas a aprender</h3>
+          <ul id="modalTemas" class="temas"></ul>
+          <h3 class="mt-4 mb-3">Elige tu plan</h3>
+          <div class="row g-3" id="opcionesPlan"></div>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <span id="modalPrecio" class="precio">Bs 0</span>
+          <button type="button" id="btnModal" class="btn btn-primary">Inscribirse</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CARRITO LATERAL (offcanvas): se actualiza sin recargar ===== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="panelCarrito" aria-labelledby="tituloCarrito">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title" id="tituloCarrito">Tu carrito</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <p id="carritoVacio">Todavía no elegiste ningún curso. Presiona “Inscribirse” en el que te interese.</p>
+      <ul id="listaCarrito" class="list-unstyled"></ul>
+      <div id="pieCarrito" class="mt-auto d-none">
+        <p class="d-flex justify-content-between align-items-center">Total <span id="totalCarrito" class="precio">Bs 0</span></p>
+        <button type="button" id="btnFinalizar" class="btn btn-primary w-100 mb-2">Finalizar inscripción</button>
+        <button type="button" id="btnVaciar" class="btn btn-outline-secondary w-100">Vaciar carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aquí JavaScript muestra la alerta de inscripción -->
+  <div id="zonaAlerta" class="zona-alerta" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/cursos.js"></script> <!-- datos: va antes de la lógica -->
+  <script src="js/script.js"></script>
+</body>
+</html>
