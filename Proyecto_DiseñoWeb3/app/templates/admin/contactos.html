@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Mensajes de contacto{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div>
+            <h1 class="titulo-seccion h3 mb-1">Mensajes de contacto</h1>
+            <p class="text-body-secondary mb-0">{{ mensajes|length }} mensaje{{ '' if mensajes|length == 1 else 's' }} recibido{{ '' if mensajes|length == 1 else 's' }} desde la página Contacto.</p>
+        </div>
+        <a href="{{ url_for('admin.logout') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Salir</a>
+    </div>
+
+    {% if mensajes %}
+    <div class="row g-3">
+        {% for m in mensajes %}
+        <div class="col-12">
+            <article class="card">
+                <div class="card-body d-md-flex gap-4">
+                    <div class="flex-grow-1">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                            <span class="badge rounded-pill text-bg-primary">{{ m.motivo }}</span>
+                            <span class="small text-body-secondary">{{ m.fecha_envio[:16] }}</span>
+                        </div>
+                        <h2 class="h6 fw-bold mb-1">{{ m.nombre }}</h2>
+                        <p class="small mb-2">
+                            <a href="mailto:{{ m.email }}">{{ m.email }}</a>
+                            <span class="mx-1">·</span>
+                            <a href="https://wa.me/591{{ m.telefono }}" target="_blank" rel="noopener">{{ m.telefono }}</a>
+                        </p>
+                        <p class="mb-0">{{ m.mensaje }}</p>
+                    </div>
+                    <form action="{{ url_for('admin.eliminar_contacto', mensaje_id=m.id) }}" method="post" class="mt-3 mt-md-0"
+                          onsubmit="return confirm('¿Eliminar el mensaje de {{ m.nombre }}?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash" aria-hidden="true"></i> Eliminar</button>
+                    </form>
+                </div>
+            </article>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card text-center py-5 text-body-secondary">No hay mensajes por ahora.</div>
+    {% endif %}
+</div>
+{% endblock %}

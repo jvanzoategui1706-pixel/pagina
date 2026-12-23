@@ -1,0 +1,121 @@
+{#  Mi perfil: editar los datos del profesor (UPDATE) y eliminar la cuenta (DELETE).
+    Si el formulario tiene un error, se vuelven a mostrar los datos que escribió. #}
+{% extends 'base.html' %}
+
+{% block titulo %}Mi perfil{% endblock %}
+
+{% block contenido %}
+{% set f = request.form if request.method == 'POST' else profesor %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <a href="{{ url_for('profesor.panel') }}" class="link-secondary small"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver a mi panel</a>
+            <h1 class="titulo-seccion h3 mt-3 mb-4">Mi perfil</h1>
+
+            <form method="post" enctype="multipart/form-data">
+                <!-- Datos públicos -->
+                <section class="card mb-4">
+                    <div class="card-body p-4 p-md-5">
+                        <h2 class="h5 fw-bold mb-1">Datos que ven las familias</h2>
+                        <p class="small text-body-secondary mb-4">Se muestran en todas tus clases. Si cambias tu WhatsApp, las consultas llegan al número nuevo.</p>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <img src="{{ url_for('static', filename='img/profesores/' ~ profesor.foto) }}" alt="Tu foto actual"
+                                 class="avatar avatar-lg" width="88" height="88">
+                            <div class="flex-grow-1">
+                                <label for="foto" class="form-label">Cambiar foto (opcional)</label>
+                                <input type="file" id="foto" name="foto" class="form-control" accept=".png,.jpg,.jpeg,.webp" data-max-mb="2">
+                                <div class="form-text">PNG, JPG o WEBP de hasta 2 MB.</div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="nombre" class="form-label">Nombre del profesor o del centro *</label>
+                                <input type="text" id="nombre" name="nombre" class="form-control" required minlength="3" maxlength="80"
+                                       value="{{ f.nombre }}" autocomplete="name">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Correo electrónico *</label>
+                                <input type="email" id="email" name="email" class="form-control" required value="{{ f.email }}" autocomplete="email">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="whatsapp" class="form-label">Número de WhatsApp *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">+591</span>
+                                    <input type="tel" id="whatsapp" name="whatsapp" class="form-control" required
+                                           pattern="[67][0-9]{7}" title="8 dígitos, empieza con 6 o 7. Ejemplo: 71234567"
+                                           value="{{ f.whatsapp }}" autocomplete="tel">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="bio" class="form-label">Sobre ti</label>
+                                <textarea id="bio" name="bio" class="form-control" rows="3" maxlength="300">{{ f.bio or '' }}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contraseña (opcional) -->
+                <section class="card mb-4">
+                    <div class="card-body p-4 p-md-5">
+                        <h2 class="h5 fw-bold mb-1">Cambiar contraseña</h2>
+                        <p class="small text-body-secondary mb-4">Déjalo en blanco si no quieres cambiarla.</p>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label for="password_actual" class="form-label">Contraseña actual</label>
+                                <input type="password" id="password_actual" name="password_actual" class="form-control" autocomplete="current-password">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="password_nueva" class="form-label">Nueva contraseña</label>
+                                <input type="password" id="password_nueva" name="password_nueva" class="form-control" minlength="6" autocomplete="new-password">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="confirmar" class="form-label">Repite la nueva</label>
+                                <input type="password" id="confirmar" name="confirmar" class="form-control" minlength="6" autocomplete="new-password">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="d-flex gap-2 justify-content-end mb-5">
+                    <a href="{{ url_for('profesor.panel') }}" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                </div>
+            </form>
+
+            <!-- Eliminar la cuenta -->
+            <section class="card border-danger-subtle">
+                <div class="card-body p-4 d-md-flex align-items-center justify-content-between gap-3">
+                    <div>
+                        <h2 class="h6 fw-bold text-danger mb-1">Eliminar mi cuenta</h2>
+                        <p class="small text-body-secondary mb-3 mb-md-0">Se borran tu perfil y todas tus clases. No se puede deshacer.</p>
+                    </div>
+                    <button type="button" class="btn btn-outline-danger flex-shrink-0" data-bs-toggle="modal" data-bs-target="#eliminar-cuenta">Eliminar cuenta</button>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmación con contraseña -->
+<div class="modal fade" id="eliminar-cuenta" tabindex="-1" aria-labelledby="titulo-eliminar-cuenta" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" action="{{ url_for('profesor.eliminar_cuenta') }}" method="post">
+            <div class="modal-body p-4">
+                <div class="text-center">
+                    <span class="circulo-icono text-bg-danger mb-3"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+                    <h3 class="h5 fw-bold" id="titulo-eliminar-cuenta">¿Eliminar tu cuenta de Nexora?</h3>
+                    <p class="text-body-secondary">Se borrarán tu perfil y tus clases. Las familias ya no podrán encontrarte.</p>
+                </div>
+                <label for="password-eliminar" class="form-label">Escribe tu contraseña para confirmar</label>
+                <input type="password" id="password-eliminar" name="password" class="form-control" required autocomplete="current-password">
+            </div>
+            <div class="modal-footer justify-content-center border-0 pt-0 pb-4">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-danger">Sí, eliminar mi cuenta</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

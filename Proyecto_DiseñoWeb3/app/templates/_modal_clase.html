@@ -1,0 +1,39 @@
+{#  PARCIAL: ventana de detalle (modal) de una clase.
+    Se incluye una sola vez por clase para que el id no se repita:
+        {% for c in clases %}{% include '_modal_clase.html' %}{% endfor %} #}
+<div class="modal fade" id="modal-clase-{{ c.id }}" tabindex="-1" aria-labelledby="titulo-clase-{{ c.id }}" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content overflow-hidden">
+            <div class="franja bg-{{ c.color }}" aria-hidden="true"></div>
+            <div class="modal-header">
+                <div>
+                    <span class="badge rounded-pill text-bg-{{ c.color }} mb-1">{{ c.categoria }}</span>
+                    <h4 class="modal-title h5" id="titulo-clase-{{ c.id }}">{{ c.materia }} · {{ c.nivel }}</h4>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <p>{{ c.descripcion }}</p>
+                <dl class="row small mb-0">
+                    <dt class="col-4">Profesor</dt><dd class="col-8">{{ c.profesor }}</dd>
+                    <dt class="col-4">Zona</dt><dd class="col-8">{{ c.zona }}</dd>
+                    <dt class="col-4">Horario</dt><dd class="col-8">{{ c.horario }}</dd>
+                    <dt class="col-4">Precio</dt><dd class="col-8">Bs {{ '%.0f'|format(c.precio) }} por mes</dd>
+                    {% if c.logros %}<dt class="col-4">Logros</dt><dd class="col-8">{{ c.logros }}</dd>{% endif %}
+                </dl>
+                <div class="d-flex gap-3 border-top pt-3 mt-3">
+                    <img src="{{ url_for('static', filename='img/profesores/' ~ c.foto) }}" alt="Foto de {{ c.profesor }}" class="avatar avatar-md" width="56" height="56" loading="lazy">
+                    <div>
+                        <p class="fw-semibold mb-1">{{ c.profesor }}</p>
+                        {% if c.bio %}<p class="small text-body-secondary mb-0">{{ c.bio }}</p>{% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-whatsapp" href="{{ url_for('servicios.whatsapp', clase_id=c.id) }}" target="_blank" rel="noopener">
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i> Escribir por WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

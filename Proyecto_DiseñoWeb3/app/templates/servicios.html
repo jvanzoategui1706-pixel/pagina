@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Servicios{% endblock %}
+{% block descripcion %}Clases de apoyo escolar por categoría en La Luján: matemáticas, idiomas, informática, contabilidad, belleza, arte y nivelación escolar.{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+
+    <h1 class="titulo-seccion text-center mb-2">Servicios</h1>
+    <p class="text-body-secondary text-center mb-4">Elige una categoría para ver las clases, sus horarios y precios.</p>
+
+    <!-- Una tarjeta por categoría (mismo diseño que en el inicio) -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for cat in categorias %}
+        <div class="col">
+            <a href="{{ url_for('servicios.categoria', categoria_id=cat.id) }}" class="card h-100 tarjeta tarjeta-categoria text-center text-decoration-none p-4">
+                <span class="circulo-icono text-bg-{{ cat.color }} mx-auto"><i class="bi bi-{{ cat.icono }}" aria-hidden="true"></i></span>
+                <span class="h5 fw-semibold mt-3 mb-1">{{ cat.nombre }}</span>
+                <span class="small text-body-secondary mb-3">{{ cat.descripcion }}</span>
+                <span class="badge rounded-pill text-bg-light border mt-auto mx-auto">{{ cat.total_clases }} clase{{ '' if cat.total_clases == 1 else 's' }}</span>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <p class="small text-body-secondary text-center mt-4 mb-0">¿Eres profesor y no ves tu materia? <a href="{{ url_for('contact.contacto') }}">Escríbenos</a>.</p>
+</div>
+{% endblock %}

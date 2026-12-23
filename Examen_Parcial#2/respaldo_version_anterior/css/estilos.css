@@ -1,0 +1,154 @@
+/* ===== 1. Colores y tipografía ===== */
+:root {
+  --azul: #1d4ed8;
+  --azul-oscuro: #163ba6;
+  --tinta: #10214a;
+  --celeste: #eaf1ff;
+  --amarillo: #ffc93c;
+  --verde: #157347;
+  --fuente-titulos: "Bricolage Grotesque", system-ui, sans-serif;
+
+  /* Variables de Bootstrap que cambiamos */
+  --bs-body-font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --bs-body-color: var(--tinta);
+}
+
+html { scroll-padding-top: 90px; } /* el navbar fijo no tapa las secciones */
+
+h2, h3, .navbar-brand, .precio { font-family: var(--fuente-titulos); }
+h2 { font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-weight: 600; font-size: 1.3rem; }
+
+.btn-primary {
+  --bs-btn-bg: var(--azul);
+  --bs-btn-border-color: var(--azul);
+  --bs-btn-hover-bg: var(--azul-oscuro);
+  --bs-btn-hover-border-color: var(--azul-oscuro);
+  --bs-btn-active-bg: var(--tinta);
+}
+.btn { font-weight: 700; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+/* ===== 2. Navbar ===== */
+.navbar { border-bottom: 2px solid var(--tinta); }
+.navbar-brand { font-weight: 800; font-size: 1.5rem; color: var(--tinta); }
+.nav-link { color: var(--tinta); }
+.nav-link:hover, .nav-link.show { color: var(--azul) !important; }
+.dropdown-menu {
+  --bs-dropdown-link-hover-bg: var(--celeste);
+  --bs-dropdown-link-active-bg: var(--azul);
+}
+@media (min-width: 992px) {
+  .navbar-nav { gap: 1rem; }
+}
+
+/* ===== 3. Carousel ===== */
+/* Cada slide usa el mismo color de fondo que su imagen */
+.slide-web        { background: #cfe0ff; }
+.slide-python     { background: #ffe08a; }
+.slide-excel      { background: #bfe8cf; }
+.slide-interfaces { background: #ffd0c2; }
+.slide-marketing  { background: #e3d5ff; }
+
+.carousel-item { height: 540px; }
+.slide-img {
+  position: absolute;
+  right: 6%;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+}
+.carousel-caption {
+  inset: 0 auto 0 max(9%, calc(50% - 570px));
+  width: min(40%, 500px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  color: var(--tinta);
+}
+.carousel-caption h2 { font-size: clamp(2rem, 4.6vw, 3.75rem); line-height: 1.02; }
+.carousel-caption p { font-size: 1.2rem; }
+
+.carousel-control-prev, .carousel-control-next { width: 6%; opacity: 1; }
+.carousel-control-prev-icon, .carousel-control-next-icon {
+  background-color: var(--tinta);
+  background-size: 50%;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+.carousel-indicators { margin-bottom: 0.75rem; }
+.carousel-indicators [data-bs-target] {
+  width: 12px;
+  height: 12px;
+  margin: 0 6px;
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  background: #fff;
+  opacity: 1;
+}
+.carousel-indicators .active { background: var(--tinta); }
+.btn-pausa { position: absolute; right: 1rem; bottom: 0.6rem; z-index: 3; }
+
+/* Tablet: la imagen ocupa media pantalla para no tapar el texto */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .carousel-item { height: 440px; }
+  .slide-img { width: 48%; height: auto; top: 50%; bottom: auto; transform: translateY(-50%); }
+  .carousel-caption { width: 36%; }
+}
+
+@media (max-width: 767.98px) {
+  .carousel-item { height: 590px; }
+  .slide-img { right: 0; width: 100%; height: auto; bottom: 40px; }
+  .carousel-caption {
+    inset: 0 1.25rem auto;
+    width: auto;
+    padding-top: 1.75rem;
+  }
+  .carousel-caption p { font-size: 1.05rem; }
+  .carousel-control-prev, .carousel-control-next { width: 56px; top: 50%; }
+}
+
+/* ===== 4. Tarjetas de cursos ===== */
+.seccion { padding: 5rem 0; }
+.seccion > .container > h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
+.entrada { font-size: 1.15rem; margin-bottom: 2rem; }
+
+.card { border: 2px solid var(--tinta); border-radius: 14px; overflow: hidden; }
+.card:target { outline: 5px solid var(--amarillo); } /* curso elegido en el menú */
+.card-img-top { height: auto; border-radius: 0; border-bottom: 2px solid var(--tinta); }
+.badge { font-size: 0.85rem; }
+.nivel-principiante { background: #c9efd8; color: #0b4a2b; }
+.nivel-intermedio   { background: #ffe08a; color: #4d3800; }
+.nivel-avanzado     { background: #ffd0c2; color: #6b1d08; }
+.categoria          { background: var(--celeste); color: var(--azul-oscuro); }
+.duracion { margin-bottom: 0.5rem; }
+.precio { font-size: 1.75rem; font-weight: 800; }
+.btn-inscribir { min-width: 118px; }
+.btn-inscribir:disabled { opacity: 1; } /* el verde de "Inscrito" se ve pleno */
+
+/* ===== 5. Plataformas y Nosotros ===== */
+.seccion-clara { background: var(--celeste); }
+@media (min-width: 992px) {
+  .contenedor-texto { max-width: 800px; }
+}
+.accordion {
+  --bs-accordion-active-bg: var(--celeste);
+  --bs-accordion-active-color: var(--tinta);
+  --bs-accordion-btn-color: var(--tinta);
+}
+.accordion-button { font-family: var(--fuente-titulos); font-size: 1.15rem; font-weight: 600; }
+
+/* ===== 6. Footer ===== */
+.pie { background: var(--tinta); color: #fff; padding: 3.5rem 0 1.5rem; }
+.pie h2 { font-size: 1.35rem; }
+.pie a { color: #cfe0ff; display: inline-block; padding: 0.2rem 0; }
+.pie a:hover { color: var(--amarillo); }
+.pie :focus-visible { outline-color: var(--amarillo); }
+.derechos { border-top: 1px solid #4a5b8a; margin: 2rem 0 0; padding-top: 1.25rem; }
+
+/* ===== 7. Alerta de inscripción ===== */
+.zona-alerta { position: fixed; right: 1rem; bottom: 1rem; width: min(380px, calc(100% - 2rem)); z-index: 1080; }
+.zona-alerta .alert { margin: 0; border: 2px solid var(--verde); }

@@ -1,0 +1,775 @@
+/* =====================================================================
+   NEXORA - Estilos propios
+   El diseño base lo da Bootstrap 5. Aquí:
+     - los colores y la tipografía del estilo "deportivo" (turquesa),
+     - UN ejemplo de cada requisito de la consigna, comentado.
+   ===================================================================== */
+
+
+/* 1. PERSONALIZACIÓN: variables propias y de Bootstrap */
+:root,
+[data-bs-theme="light"] {
+    /* Colores de la marca (estilo deportivo) */
+    --nx-principal: #27bdc2;          /* turquesa: botones y detalles */
+    --nx-principal-fondo: #0f7c80;    /* turquesa oscuro: menú (texto blanco legible) */
+    --nx-principal-oscuro: #1e40af;   /* azul: hover y banda de profesores */
+    --nx-whatsapp: #25d366;
+    --nx-pie: #1f2937;
+    --nx-pie-linea: #374151;
+    --nx-pie-suave: #9ca3af;
+    --nx-radio: 10px;
+    --nx-sombra: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+
+    /* Bootstrap: el "primary" pasa a ser el turquesa */
+    --bs-primary: #27bdc2;
+    --bs-primary-rgb: 39, 189, 194;
+    --bs-primary-text-emphasis: #0f6669;
+    --bs-primary-bg-subtle: #d4f2f3;
+    --bs-primary-border-subtle: #a9e5e7;
+
+    /* "info" (Informática) pasa a violeta para no confundirse con el turquesa */
+    --bs-info: #6f42c1;
+    --bs-info-rgb: 111, 66, 193;
+    --bs-info-text-emphasis: #432874;
+    --bs-info-bg-subtle: #e2d9f3;
+    --bs-info-border-subtle: #c5b3e6;
+
+    --bs-link-color: #0f7c80;
+    --bs-link-color-rgb: 15, 124, 128;
+    --bs-link-hover-color: #1e40af;
+    --bs-link-hover-color-rgb: 30, 64, 175;
+
+    --bs-body-font-family: Arial, Helvetica, sans-serif;
+    --bs-body-line-height: 1.6;
+    --bs-border-radius: var(--nx-radio);
+    --bs-border-radius-lg: 0.75rem;
+}
+
+/* En modo oscuro se aclaran los tonos de texto para que se lean */
+[data-bs-theme="dark"] {
+    --bs-primary-text-emphasis: #7dd8db;
+    --bs-primary-bg-subtle: #08292a;
+    --bs-primary-border-subtle: #176f72;
+    --bs-info-text-emphasis: #c29ffa;
+    --bs-info-bg-subtle: #1c1033;
+    --bs-info-border-subtle: #432874;
+    --bs-link-color: #5fd3d7;
+    --bs-link-color-rgb: 95, 211, 215;
+    --bs-link-hover-color: #9be5e8;
+    --bs-link-hover-color-rgb: 155, 229, 232;
+}
+
+/* Botones de Bootstrap con los colores de Nexora */
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--nx-principal);
+    --bs-btn-border-color: var(--nx-principal);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--nx-principal-oscuro);
+    --bs-btn-hover-border-color: var(--nx-principal-oscuro);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #1a3891;
+    --bs-btn-active-border-color: #1a3891;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--nx-principal);
+    --bs-btn-disabled-border-color: var(--nx-principal);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--nx-principal-fondo);
+    --bs-btn-border-color: var(--nx-principal);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--nx-principal);
+    --bs-btn-hover-border-color: var(--nx-principal);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--nx-principal-oscuro);
+    --bs-btn-active-border-color: var(--nx-principal-oscuro);
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+    --bs-btn-color: #5fd3d7;
+}
+
+.btn-info {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #6f42c1;
+    --bs-btn-border-color: #6f42c1;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #59359a;
+    --bs-btn-hover-border-color: #59359a;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #4d2e85;
+    --bs-btn-active-border-color: #4d2e85;
+}
+
+.text-bg-info {
+    color: #fff !important;
+}
+
+/* Botón propio de WhatsApp (mismas variables que usa Bootstrap) */
+.btn-whatsapp {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--nx-whatsapp);
+    --bs-btn-border-color: var(--nx-whatsapp);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #1ebe5a;
+    --bs-btn-hover-border-color: #1ebe5a;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #19a34d;
+    --bs-btn-active-border-color: #19a34d;
+    font-weight: 600;
+}
+
+
+/* 2. MODELO DE CAJA */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.ancho-lectura {
+    max-width: 40rem;  /* líneas de texto cómodas de leer */
+}
+
+.ancho-titulo {
+    max-width: 48rem;
+}
+
+.lista-datos li {
+    margin-bottom: 0.5rem;
+    padding-left: 0.25rem;
+}
+
+.franja {
+    height: 5px;  /* franja de color de la categoría, como en el sitio deportivo */
+}
+
+
+/* 3. FLEXBOX: ícono + texto y pie de página */
+.encabezado-icono {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.datos-contacto li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    color: #fff;
+}
+
+
+/* 4. CSS GRID: galería */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.galeria-item {
+    margin: 0;
+}
+
+.galeria-item img {
+    display: block;
+    width: 100%;
+    height: 12rem;
+    object-fit: cover;
+    border-radius: var(--bs-border-radius);
+}
+
+.galeria-item figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--bs-secondary-color);
+}
+
+
+/* ===== MENÚ (navbar turquesa) ===== */
+.nx-navbar {
+    background-color: var(--nx-principal-fondo);
+}
+
+.nx-navbar .nav-link {
+    position: relative;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.logo-marca {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--nx-principal-fondo);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.logo-marca-pie {
+    background-color: var(--nx-principal);
+    color: #fff;
+}
+
+.btn-tema {
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+    color: #fff;
+}
+
+
+/* ===== CARRUSEL DE FOTOS (basado en la guía, Pasos 8 y 11) ===== */
+.carrusel {
+    position: relative;
+    max-width: 100%;
+    overflow: hidden;
+    background-color: var(--nx-pie);
+}
+
+.carrusel-contenedor {
+    position: relative;
+    height: 460px;
+}
+
+.carrusel .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;  /* los slides ocultos no se pueden enfocar con el teclado */
+    transition: opacity 0.8s ease-in-out, visibility 0s linear 0.8s;
+}
+
+.carrusel .slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+    transition: opacity 0.8s ease-in-out, visibility 0s;
+}
+
+.carrusel .slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+/* Degradado oscuro a la izquierda para que el texto se lea sobre cualquier foto */
+.carrusel .slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0.35) 55%, rgba(15, 23, 42, 0) 80%);
+}
+
+.slide-texto {
+    position: absolute;
+    z-index: 2;
+    left: max(1.5rem, calc((100% - 1320px) / 2 + 0.75rem));  /* alineado con .container */
+    bottom: 3.5rem;
+    max-width: 36rem;
+    padding: 1.5rem 1.75rem;
+    border-left: 5px solid var(--nx-principal);
+    border-radius: var(--nx-radio);
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+}
+
+.slide-texto h1,
+.slide-texto h2 {
+    margin-bottom: 0.4rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.slide-texto p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+.slide-texto .ubicacion {
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+}
+
+.carrusel .slide.active .slide-texto {
+    animation: aparecer 0.8s ease-out both;
+}
+
+/* Botones del carrusel */
+.carrusel-btn {
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.carrusel-btn.prev {
+    left: 1.25rem;
+}
+
+.carrusel-btn.next {
+    right: 1.25rem;
+}
+
+/* Indicadores (puntos) */
+.indicadores {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 50%;
+    z-index: 10;
+    display: flex;
+    gap: 0.6rem;
+    transform: translateX(-50%);
+}
+
+.punto {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.punto.active {
+    background: var(--nx-principal);
+    transform: scale(1.25);
+}
+
+.ubicacion {
+    display: inline-flex;
+    gap: 0.4rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+
+/* ===== TARJETAS ===== */
+.tarjeta-clase {
+    overflow: hidden;  /* para que la franja respete las esquinas redondeadas */
+}
+
+.tarjeta-categoria {
+    display: flex;
+    flex-direction: column;
+    color: var(--bs-body-color);
+}
+
+.circulo-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    font-size: 1.4rem;
+}
+
+/* En modo oscuro, el círculo "dark" (Arte y Música) se aclara para que se vea */
+[data-bs-theme="dark"] .circulo-icono.text-bg-dark {
+    background-color: #495057 !important;
+}
+
+/* ===== PANEL DEL PROFESOR ===== */
+.panel-encabezado {
+    padding: 2.5rem 0;
+    background-color: var(--nx-principal-fondo);
+    color: #fff;
+}
+
+/* Fotos de perfil redondas, recortadas sin deformarse */
+.avatar {
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--bs-tertiary-bg);
+}
+
+.avatar-sm {
+    width: 32px;
+    height: 32px;
+}
+
+.avatar-md {
+    width: 56px;
+    height: 56px;
+}
+
+.avatar-lg {
+    width: 88px;
+    height: 88px;
+    border: 3px solid #fff;
+}
+
+.dato-resumen {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+}
+
+.paso {
+    align-items: center;
+    padding: 2rem 1.25rem;
+    text-align: center;
+}
+
+.numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.75rem;
+    border-radius: 50%;
+    background-color: var(--nx-principal);
+    color: #fff;
+    font-weight: 700;
+}
+
+.banda-cta {
+    padding: 3rem 3.5rem;
+    border-radius: var(--nx-radio);
+    background-color: var(--nx-principal-oscuro);
+    color: #fff;
+}
+
+
+.indicadores-nx {
+    position: static;
+    margin: 1.5rem 0 0;
+}
+
+
+/* ===== PIE DE PÁGINA ===== */
+.nx-pie {
+    background-color: var(--nx-pie);
+    color: var(--nx-pie-suave);
+}
+
+.nx-pie a:not(.btn) {
+    color: var(--nx-pie-suave);
+    text-decoration: none;
+}
+
+.pie-titulo {
+    margin-bottom: 1.25rem;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.pie-lista li {
+    margin-bottom: 0.6rem;
+}
+
+.red-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background-color: var(--nx-pie-linea);
+    color: #fff !important;
+}
+
+.dato-icono {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--nx-radio);
+    background-color: var(--nx-principal);
+    color: #fff;
+}
+
+.dato-etiqueta {
+    display: block;
+    color: var(--nx-pie-suave);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.datos-contacto a:not(.btn) {
+    color: #fff;
+}
+
+.pie-inferior {
+    border-top: 1px solid var(--nx-pie-linea);
+}
+
+
+/* 5. PSEUDO-CLASES: :hover, :focus y :nth-child */
+.tarjeta {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--nx-sombra);
+}
+
+.nx-navbar .nav-link:hover,
+.nx-navbar .nav-link.active {
+    color: #fff;
+}
+
+.nx-pie a:not(.btn):hover,
+.nx-pie a:not(.btn):focus {
+    color: #fff;
+}
+
+.carrusel-btn:hover,
+.carrusel-btn:focus-visible {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.punto:hover {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.punto.active:hover {
+    background: var(--nx-principal);  /* el punto activo no cambia de color */
+}
+
+.red-social:hover {
+    background-color: var(--nx-principal);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--nx-principal);
+    box-shadow: 0 0 0 0.2rem rgba(39, 189, 194, 0.25);
+}
+
+.tabla-horarios tbody tr:nth-child(even) td {
+    background-color: var(--bs-tertiary-bg);
+}
+
+.indicadores-nx [data-bs-target] {
+    width: 1.25rem;
+    height: 5px;
+    margin: 0 4px;
+    border: 0;
+    border-radius: 3px;
+    background-color: var(--bs-border-color);
+    opacity: 1;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.indicadores-nx .active {
+    width: 2rem;
+    background-color: var(--nx-principal);
+}
+
+
+/* 6. PSEUDO-ELEMENTOS: ::after y ::before */
+.titulo-seccion {
+    font-weight: 700;
+}
+
+.titulo-seccion::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.2rem;
+    margin-top: 0.5rem;
+    background-color: var(--nx-principal);
+}
+
+.titulo-seccion.text-center::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Línea blanca debajo del enlace activo del menú */
+.nx-navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.15rem;
+    height: 2px;
+    border-radius: 2px;
+    background-color: #fff;
+}
+
+/* Subrayado turquesa en los títulos del pie */
+.pie-titulo::after {
+    content: "";
+    display: block;
+    width: 1.75rem;
+    height: 3px;
+    margin-top: 0.5rem;
+    border-radius: 2px;
+    background-color: var(--nx-principal);
+}
+
+.testimonio::before {
+    content: "\201C";  /* comilla de apertura */
+    display: block;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--nx-principal);
+}
+
+
+/* 7. ANIMACIÓN: @keyframes */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.aparecer {
+    animation: aparecer 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aparecer,
+    .tarjeta,
+    .indicadores-nx [data-bs-target],
+    .carrusel .slide,
+    .carrusel .slide.active,
+    .carrusel .slide.active .slide-texto {
+        animation: none;
+        transition: none;
+    }
+}
+
+
+/* 8. RESPONSIVE: media queries (tablet y móvil) */
+@media (max-width: 991.98px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nx-navbar .nav-link.active::after {
+        right: auto;
+        width: 1.5rem;
+    }
+
+    .banda-cta {
+        padding: 2rem 1.5rem;
+    }
+
+    /* Carrusel más bajo en tablet (guía, Paso 11) */
+    .carrusel-contenedor {
+        height: 400px;
+    }
+
+    .carrusel .slide::after {
+        background: linear-gradient(0deg, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.3) 60%, rgba(15, 23, 42, 0.1) 100%);
+    }
+
+    .slide-texto {
+        right: 1.5rem;
+        bottom: 3rem;
+        max-width: none;
+    }
+
+    .slide-texto h1,
+    .slide-texto h2 {
+        font-size: 1.75rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    /* Carrusel en celular: alto suficiente para título, frase y botón */
+    .carrusel-contenedor {
+        height: 380px;
+    }
+
+    .slide-texto {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 2.75rem;
+        padding: 1rem 1.1rem;
+    }
+
+    .slide-texto h1,
+    .slide-texto h2 {
+        font-size: 1.35rem;
+    }
+
+    .slide-texto p {
+        margin-bottom: 0.75rem;
+        font-size: 0.95rem;
+    }
+
+    .carrusel-btn {
+        top: 1.75rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        transform: none;
+        font-size: 1rem;
+    }
+
+    .carrusel-btn.prev {
+        left: auto;
+        right: 3.75rem;
+    }
+
+    .carrusel-btn.next {
+        right: 0.75rem;
+    }
+
+    .pie {
+        justify-content: center;
+        text-align: center;
+    }
+}
